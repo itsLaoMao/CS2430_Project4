@@ -5,36 +5,44 @@
 
 #Part 1 Game
 |Task|Owner|Evidence|
+|-|-|-|
 |Define the 40 Monopoly squares in order (index 0–39 or 1–40; be consistent)|Alain|-|
 |Track the total number of moves made|-|-|
 |Store the name/type of each square (GO, Property, Chance, Community Chest, Jail, Go to Jail, Railroad, Utility, etc.)|-|-|
 |Track how many times the simulation lands on each square.|-|-|
 |Represent Chance and Community Chest decks as shuffled collections with a discard pile and reshuffle when empty.|-|-|
+|-|-|-|
 
 
 #Part 2 Turn Engine and Movement Rules
 Implement a function/method that simulates one complete player turn under classic rules (without money). This must include:
 |Task|Owner|Evidence|
+|-|-|-|
 |Rolling two dice and moving forward that many spaces|-|-|
 |Tracking consecutive doubles; on the third consecutive double in a single turn, send the player to Jail.|-|-|
 |Resolving Chance/Community Chest cards, including cards that move the player to specific squares or to Jail.|-|-|
 |Resolving the “Go to Jail” square.|-|-|
 |Incrementing the landing counter for the square you end on (after all movement effects are resolved).|-|-|
+|-|-|-|
 
 #Part 3 Two Jail-Exit Strategies
 |Task|Owner|Evidence|
+|-|-|-|
 |Strategy A (Immediate Exit): If you have a Get Out of Jail Free card, use it immediately. Otherwise, assume you paid the $50 and leave Jail immediately on your next turn.|-|-|
 |Strategy B (Try for Doubles): If you have a Get Out of Jail Free card, use it immediately. Otherwise, attempt to roll doubles for up to 3 turns; if unsuccessful after 3 attempts, assume you paid the $50 and leave Jail on the 4th turn.|-|-|
 |-|-|-|
 
 #Part 4 Batch Simulation and Data Collection
 |Task|Owner|Evidence|
+|-|-|-|
 |Simulation Driver|-|-|
 |Data Structure to store simulation runs|-|-|
+|-|-|-|
 
 #Part 5 Comparative Output / Run Summary
 |Task|Owner|Evidence|
 |Display simulation information|-|-|
+|-|-|-|
 
 Extra Credit?
 
