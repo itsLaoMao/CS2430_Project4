@@ -1,6 +1,7 @@
 package src.monopoly;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -8,73 +9,72 @@ import java.util.List;
  * This class acts as the board for the monopoly game, A standard 40 space board
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
- * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards, 
+ * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards,
  * including a discard pile that gets reshuffled into a new and usuable deck when it empties
- * 
+ * <p>
  * Board
  */
-
 public class Board {
 
     private int totalMovesMade;
-
+    private List<Tile> tiles;
     public static final int BOARD_SIZE = 40;
     public static final int GO_SPACE_INDEX = 0;
     public static final int JAIL_SPACE_INDEX = 10;
     public static final int GO_TO_JAIL_SPACE_INDEX = 30;
-    
 
+    // This is a count that keeps track of the total number of landings per space
+    private int[] landingCounter = new int[BOARD_SIZE];
 
-/**
- * This class is a representation of a single tile/space on the board
- * Space
- */
-private static class Space{
-    int index;
-    String name;
-    TileType type;
+    //Chance and Community Chest decks that can be shuffled and reshuffled once their decks are empty
+    private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
+    private List<ChanceCard> chanceDiscard = new ArrayList<ChanceCard>();
+    private List<CommunityChestCard> communityChestDeck = new ArrayList<CommunityChestCard>();
+    private List<CommunityChestCard> communityChestDiscard = new ArrayList<CommunityChestCard>();
 
-    public Space(int index, String name, TileType type){
-        this.index = index;
-        this.name = name;
-        this.type = type;
+    public Board() {
+        initializeBoard();
+        initializeDeck();
     }
 
-    public int getIndex(){
-        return index;
+    /**
+     * This class is a representation of a single tile/space on the board
+     * Space
+     */
+    private static class Space {
+        int index;
+        String name;
+        TileType type;
+
+        public Space(int index, String name, TileType type) {
+            this.index = index;
+            this.name = name;
+            this.type = type;
+        }
+
+        public int getIndex() {
+            return index;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public TileType getType() {
+            return type;
+        }
     }
-    public String getName(){
-        return name;
-    }
-    public TileType getType(){
-        return type;
-    }
-}
 
+    /**
+     * Instantiating new space object
+     */
+    private Space[] spaces = new Space[BOARD_SIZE];
 
-private Space[] spaces = new Space[BOARD_SIZE];
-
-// This is a count that keeps track of the total number of landings per space
-private int[] landingCounter = new int[BOARD_SIZE];
-
-//Chance and Community Chest decks that can be shuffled and reshuffled once their decks are fully fully empty
-private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
-private List<ChanceCard> chanceDiscard = new ArrayList<ChanceCard>();
-private List<CommunityChestCard> communityChestDeck = new ArrayList<CommunityChestCard>();
-private List<CommunityChestCard> communityChestDiscard = new ArrayList<CommunityChestCard>();
-
-
-public Board(){
-    initializeBoard();
-    initializeDecks();
-}
-
-/**
- * Creation of the board after initialization of every space with it's
- * spaces name, type and where it gets indexed
- */
-
-  private void initializeBoard(){
+    /**
+     * Creation of the board after initialization of every space with its
+     * spaces name, type and where it gets indexed
+     */
+    private void initializeBoard() {
         spaces[0] = new Space(0, "Go", TileType.GO);
         spaces[1] = new Space(1, "Mediterranean Avenue", TileType.PROPERTY);
         spaces[2] = new Space(2, "Community Chest", TileType.COMMUNITY_CHEST);
@@ -117,11 +117,25 @@ public Board(){
         spaces[39] = new Space(39, "Boardwalk", TileType.PROPERTY);
     }
 
-/**
- * A list of cards in the Chance Deck that strictly advance or move the player back spaces
- * ChanceCard
- */
-        public enum ChanceCard{
+    private <E extends Enum<E>> void initializeDeck(List<E> deck, E[] cards) {
+        deck.addAll(Arrays.asList(cards));
+        shuffleDeck(deck);
+    }
+
+    /**
+     * Shuffles the deck that is passed to it. Takes any Enum based List as a parameter
+     *
+     * @param deck any Enum based List
+     */
+    private void shuffleDeck(List<? extends Enum<?>> deck) {
+        Collections.shuffle(deck);
+    }
+
+    /**
+     * A list of cards in the Chance Deck that strictly advance or move the player back spaces
+     * ChanceCard
+     */
+    public enum ChanceCard {
         ADVANCE_TO_BOARDWALK,
         ADVANCE_TO_GO,
         ADVANCE_TO_ILLINOIS_AVENUE,
@@ -140,7 +154,7 @@ public Board(){
         BUILDING_LOAN_MATURES
     }
 
-        public enum CommunityChestCard{
+    public enum CommunityChestCard {
         ADVANCE_TO_GO,
         BANK_ERROR,
         DOCTORS_FEE,
