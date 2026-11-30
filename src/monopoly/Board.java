@@ -1,6 +1,7 @@
 package src.monopoly;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -8,120 +9,101 @@ import java.util.List;
  * This class acts as the board for the monopoly game, A standard 40 space board
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
- * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards, 
+ * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards,
  * including a discard pile that gets reshuffled into a new and usuable deck when it empties
- * 
+ * <p>
  * Board
  */
-
 public class Board {
 
     private int totalMovesMade;
-
+    private Tile[] tiles = new Tile[BOARD_SIZE];
     public static final int BOARD_SIZE = 40;
     public static final int GO_SPACE_INDEX = 0;
     public static final int JAIL_SPACE_INDEX = 10;
     public static final int GO_TO_JAIL_SPACE_INDEX = 30;
-    
 
+    // This is a count that keeps track of the total number of landings per space
+    private int[] landingCounter = new int[BOARD_SIZE];
 
-/**
- * This class is a representation of a single tile/space on the board
- * Space
- */
-private static class Space{
-    int index;
-    String name;
-    TileType type;
+    //Chance and Community Chest decks that can be shuffled and reshuffled once their decks are empty
+    private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
+    private List<ChanceCard> chanceDiscard = new ArrayList<ChanceCard>();
+    private List<CommunityChestCard> communityChestDeck = new ArrayList<CommunityChestCard>();
+    private List<CommunityChestCard> communityChestDiscard = new ArrayList<CommunityChestCard>();
 
-    public Space(int index, String name, TileType type){
-        this.index = index;
-        this.name = name;
-        this.type = type;
+    public Board() {
+        initializeBoard();
+        initializeDeck(chanceDeck, ChanceCard.values());
+        initializeDeck(communityChestDeck, CommunityChestCard.values());
     }
 
-    public int getIndex(){
-        return index;
-    }
-    public String getName(){
-        return name;
-    }
-    public TileType getType(){
-        return type;
-    }
-}
-
-
-private Space[] spaces = new Space[BOARD_SIZE];
-
-// This is a count that keeps track of the total number of landings per space
-private int[] landingCounter = new int[BOARD_SIZE];
-
-//Chance and Community Chest decks that can be shuffled and reshuffled once their decks are fully fully empty
-private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
-private List<ChanceCard> chanceDiscard = new ArrayList<ChanceCard>();
-private List<CommunityChestCard> communityChestDeck = new ArrayList<CommunityChestCard>();
-private List<CommunityChestCard> communityChestDiscard = new ArrayList<CommunityChestCard>();
-
-
-public Board(){
-    initializeBoard();
-    initializeDecks();
-}
-
-/**
- * Creation of the board after initialization of every space with it's
- * spaces name, type and where it gets indexed
- */
-
-  private void initializeBoard(){
-        spaces[0] = new Space(0, "Go", TileType.GO);
-        spaces[1] = new Space(1, "Mediterranean Avenue", TileType.PROPERTY);
-        spaces[2] = new Space(2, "Community Chest", TileType.COMMUNITY_CHEST);
-        spaces[3] = new Space(3, "Baltic Avenue", TileType.PROPERTY);
-        spaces[4] = new Space(4, "Income Tax", TileType.TAX);
-        spaces[5] = new Space(5, "Reading Railroad", TileType.RAILROAD);
-        spaces[6] = new Space(6, "Oriental Avenue", TileType.PROPERTY);
-        spaces[7] = new Space(7, "Chance", TileType.CHANCE);
-        spaces[8] = new Space(8, "Vermont Avenue", TileType.PROPERTY);
-        spaces[9] = new Space(9, "Connecticut Avenue", TileType.PROPERTY);
-        spaces[10] = new Space(10, "Jail", TileType.JAIL);
-        spaces[11] = new Space(11, "St. Charles Place", TileType.PROPERTY);
-        spaces[12] = new Space(12, "Electric Company", TileType.UTILITY);
-        spaces[13] = new Space(13, "States Avenue", TileType.PROPERTY);
-        spaces[14] = new Space(14, "Virginia Avenue", TileType.PROPERTY);
-        spaces[15] = new Space(15, "Pennsylvania Railroad", TileType.RAILROAD);
-        spaces[16] = new Space(16, "St. James Place", TileType.PROPERTY);
-        spaces[17] = new Space(17, "Community Chest", TileType.COMMUNITY_CHEST);
-        spaces[18] = new Space(18, "Tennessee Avenue", TileType.PROPERTY);
-        spaces[19] = new Space(19, "New York Avenue", TileType.PROPERTY);
-        spaces[20] = new Space(20, "Free Parking", TileType.FREE_PARKING);
-        spaces[21] = new Space(21, "Kentucky Avenue", TileType.PROPERTY);
-        spaces[22] = new Space(22, "Chance", TileType.CHANCE);
-        spaces[23] = new Space(23, "Indiana Avenue", TileType.PROPERTY);
-        spaces[24] = new Space(24, "Illinois Avenue", TileType.PROPERTY);
-        spaces[25] = new Space(25, "B. & O. Railroad", TileType.RAILROAD);
-        spaces[26] = new Space(26, "Atlantic Avenue", TileType.PROPERTY);
-        spaces[27] = new Space(27, "Ventnor Avenue", TileType.PROPERTY);
-        spaces[28] = new Space(28, "Water Works", TileType.UTILITY);
-        spaces[29] = new Space(29, "Marvin Gardens", TileType.PROPERTY);
-        spaces[30] = new Space(30, "Go To Jail", TileType.GO_TO_JAIL);
-        spaces[31] = new Space(31, "Pacific Avenue", TileType.PROPERTY);
-        spaces[32] = new Space(32, "North Carolina Avenue", TileType.PROPERTY);
-        spaces[33] = new Space(33, "Community Chest", TileType.COMMUNITY_CHEST);
-        spaces[34] = new Space(34, "Pennsylvania Avenue", TileType.PROPERTY);
-        spaces[35] = new Space(35, "Short Line", TileType.RAILROAD);
-        spaces[36] = new Space(36, "Chance", TileType.CHANCE);
-        spaces[37] = new Space(37, "Park Place", TileType.PROPERTY);
-        spaces[38] = new Space(38, "Luxury Tax", TileType.TAX);
-        spaces[39] = new Space(39, "Boardwalk", TileType.PROPERTY);
+    /**
+     * Creation of the board after initialization of every space with its
+     * spaces name, type and its landingCount
+     */
+    private void initializeBoard() {
+        tiles[0] = new Tile("Go", 0, TileType.GO);
+        tiles[1] = new Tile("Mediterranean Avenue", 0, TileType.PROPERTY);
+        tiles[2] = new Tile("Community Chest", 0, TileType.COMMUNITY_CHEST);
+        tiles[3] = new Tile("Baltic Avenue", 0, TileType.PROPERTY);
+        tiles[4] = new Tile("Income Tax", 0, TileType.TAX);
+        tiles[5] = new Tile("Reading Railroad", 0, TileType.RAILROAD);
+        tiles[6] = new Tile("Oriental Avenue", 0, TileType.PROPERTY);
+        tiles[7] = new Tile("Chance", 0, TileType.CHANCE);
+        tiles[8] = new Tile("Vermont Avenue", 0, TileType.PROPERTY);
+        tiles[9] = new Tile("Connecticut Avenue", 0, TileType.PROPERTY);
+        tiles[10] = new Tile("Jail", 0, TileType.JAIL);
+        tiles[11] = new Tile("St. Charles Place", 0, TileType.PROPERTY);
+        tiles[12] = new Tile("Electric Company", 0, TileType.UTILITY);
+        tiles[13] = new Tile("States Avenue", 0, TileType.PROPERTY);
+        tiles[14] = new Tile("Virginia Avenue", 0, TileType.PROPERTY);
+        tiles[15] = new Tile("Pennsylvania Railroad", 0, TileType.RAILROAD);
+        tiles[16] = new Tile("St. James Place", 0, TileType.PROPERTY);
+        tiles[17] = new Tile("Community Chest", 0, TileType.COMMUNITY_CHEST);
+        tiles[18] = new Tile("Tennessee Avenue", 0, TileType.PROPERTY);
+        tiles[19] = new Tile("New York Avenue", 0, TileType.PROPERTY);
+        tiles[20] = new Tile("Free Parking", 0, TileType.FREE_PARKING);
+        tiles[21] = new Tile("Kentucky Avenue", 0, TileType.PROPERTY);
+        tiles[22] = new Tile("Chance", 0, TileType.CHANCE);
+        tiles[23] = new Tile("Indiana Avenue", 0, TileType.PROPERTY);
+        tiles[24] = new Tile("Illinois Avenue", 0, TileType.PROPERTY);
+        tiles[25] = new Tile("B. & O. Railroad", 0, TileType.RAILROAD);
+        tiles[26] = new Tile("Atlantic Avenue", 0, TileType.PROPERTY);
+        tiles[27] = new Tile("Ventnor Avenue", 0, TileType.PROPERTY);
+        tiles[28] = new Tile("Water Works", 0, TileType.UTILITY);
+        tiles[29] = new Tile("Marvin Gardens", 0, TileType.PROPERTY);
+        tiles[30] = new Tile("Go To Jail", 0, TileType.GO_TO_JAIL);
+        tiles[31] = new Tile("Pacific Avenue", 0, TileType.PROPERTY);
+        tiles[32] = new Tile("North Carolina Avenue", 0, TileType.PROPERTY);
+        tiles[33] = new Tile("Community Chest", 0, TileType.COMMUNITY_CHEST);
+        tiles[34] = new Tile("Pennsylvania Avenue", 0, TileType.PROPERTY);
+        tiles[35] = new Tile("Short Line", 0, TileType.RAILROAD);
+        tiles[36] = new Tile("Chance", 0, TileType.CHANCE);
+        tiles[37] = new Tile("Park Place", 0, TileType.PROPERTY);
+        tiles[38] = new Tile("Luxury Tax", 0, TileType.TAX);
+        tiles[39] = new Tile("Boardwalk", 0, TileType.PROPERTY);
     }
 
-/**
- * A list of cards in the Chance Deck that strictly advance or move the player back spaces
- * ChanceCard
- */
-        public enum ChanceCard{
+    private <E extends Enum<E>> void initializeDeck(List<E> deck, E[] cards) {
+        deck.addAll(Arrays.asList(cards));
+        shuffleDeck(deck);
+    }
+
+    /**
+     * Shuffles the deck that is passed to it. Takes any Enum based List as a parameter
+     *
+     * @param deck any Enum based List
+     */
+    private void shuffleDeck(List<? extends Enum<?>> deck) {
+        Collections.shuffle(deck);
+    }
+
+    /**
+     * A list of cards in the Chance Deck that strictly advance or move the player back spaces
+     * ChanceCard
+     */
+    public enum ChanceCard {
         ADVANCE_TO_BOARDWALK,
         ADVANCE_TO_GO,
         ADVANCE_TO_ILLINOIS_AVENUE,
@@ -140,7 +122,7 @@ public Board(){
         BUILDING_LOAN_MATURES
     }
 
-        public enum CommunityChestCard{
+    public enum CommunityChestCard {
         ADVANCE_TO_GO,
         BANK_ERROR,
         DOCTORS_FEE,
