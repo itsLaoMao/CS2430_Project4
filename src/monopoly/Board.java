@@ -34,7 +34,8 @@ public class Board {
 
     public Board() {
         initializeBoard();
-        initializeDeck();
+        initializeDeck(chanceDeck, ChanceCard.values());
+        initializeDeck(communityChestDeck, CommunityChestCard.values());
     }
 
     /**
