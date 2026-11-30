@@ -7,7 +7,7 @@ public class Tile {
 
     Tile(String name, int landingCount, TileType tileType) {
         this.name = name;
-        this.landingCount = landingCount;
+        this.landingCount = 0;
         this.tileType = tileType;
     }
 
