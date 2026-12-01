@@ -140,5 +140,48 @@ public class Board {
         BEAUTY_CONTEST,
         INHERITANCE
     }
+
+    // draw a card from chance
+    public ChanceCard drawChance(){
+        if(chanceDeck.isEmpty()){
+            reshuffleChanceDeck();
+        }
+        return chanceDeck.remove(chanceDeck.size() -1);
+    }
+
+    // discards the chance card after effect resoulution
+    public void discardChance(ChanceCard card){
+        if(card != null){
+            chanceDiscard.add(card);
+        }
+    }
+
+    // draw a card from the community chest
+    public CommunityChestCard drawCommunityChestCard(){
+        if(communityChestDeck.isEmpty()){
+            reshuffleCommunityChestDeck();
+        }
+        return communityChestDeck.remove(communityChestDeck.size() -1);
+    }
+
+    // discards community chest card after effect resolution
+    public void discardCommunityChest(CommunityChestCard card){
+        if(card != null){
+            communityChestDiscard.add(card);
+        }
+    }
+
+    // methods that reshuffle chance and community chest decks once the discard pile is full
+    private void reshuffleChanceDeck(){
+        chanceDeck.addAll(chanceDiscard);
+        chanceDiscard.clear();
+        Collections.shuffle(chanceDeck);
+    }
+
+    private void reshuffleCommunityChestDeck(){
+        communityChestDeck.addAll(communityChestDeck);
+        communityChestDiscard.clear();
+        Collections.shuffle(communityChestDeck);
+    }
 }
 
