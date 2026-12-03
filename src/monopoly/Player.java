@@ -3,7 +3,7 @@ package src.monopoly;
 import java.util.Random;
 
 /**
- *
+ * The class Player is the player in the Monopoly Board Game
  *
  * @author Benjamin Shaw
  */
