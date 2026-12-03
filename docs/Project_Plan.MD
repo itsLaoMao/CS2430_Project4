@@ -28,8 +28,8 @@ Implement a function/method that simulates one complete player turn under classi
 #Part 3 Two Jail-Exit Strategies
 |Task|Owner|Evidence|
 |-|-|-|
-|Strategy A (Immediate Exit): If you have a Get Out of Jail Free card, use it immediately. Otherwise, assume you paid the $50 and leave Jail immediately on your next turn.|-|-|
-|Strategy B (Try for Doubles): If you have a Get Out of Jail Free card, use it immediately. Otherwise, attempt to roll doubles for up to 3 turns; if unsuccessful after 3 attempts, assume you paid the $50 and leave Jail on the 4th turn.|-|-|
+|Strategy A (Immediate Exit): If you have a Get Out of Jail Free card, use it immediately. Otherwise, assume you paid the $50 and leave Jail immediately on your next turn.|Benjamin|[Commit 0e8b3c9](https://github.com/itsLaoMao/CS2430_Project4/commit/0e8b3c91d769d02ed452d8e68e4d07317525b1f9)|
+|Strategy B (Try for Doubles): If you have a Get Out of Jail Free card, use it immediately. Otherwise, attempt to roll doubles for up to 3 turns; if unsuccessful after 3 attempts, assume you paid the $50 and leave Jail on the 4th turn.|Benjamin|[Commit 0e8b3c9](https://github.com/itsLaoMao/CS2430_Project4/commit/0e8b3c91d769d02ed452d8e68e4d07317525b1f9)|
 |-|-|-|
 
 #Part 4 Batch Simulation and Data Collection
