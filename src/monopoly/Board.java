@@ -183,5 +183,37 @@ public class Board {
         communityChestDiscard.clear();
         Collections.shuffle(communityChestDeck);
     }
+
+    /**
+     * records the landing spot as a counter on the given tile
+     * need to be emphasized that this does not count as a turn 
+     * turns and landing on a tile multiple instances are independent of each other
+     * @param index
+     */
+    public void trackPlayerLanding(int index){
+        int safeIndex = checkBound(index);
+        landingCounter[safeIndex]++;
+    }
+
+    //increments the turn counter by one, called once per takeTurn() in Player
+    public void trackPlayerTurn(){
+        totalMovesMade++;
+    }
+
+    /**
+     * safety check method to ensure that no movements go out of bounds
+     * @param index
+     * @return validIndex: a valid tile in the 40 index board.
+     */
+    public int checkBound(int index){
+        int validIndex = index % BOARD_SIZE;
+
+        if(validIndex < 0){
+            validIndex += BOARD_SIZE;
+        }
+        return validIndex;
+    }
+
+
 }
 
