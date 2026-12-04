@@ -7,9 +7,9 @@
 |Task|Owner|Evidence|
 |-|-|-|
 |Define the 40 Monopoly squares in order (index 0–39 or 1–40; be consistent)|Alain|[Commit 2db4cce](https://github.com/itsLaoMao/CS2430_Project4/commit/2db4cce6cc78fb79817f04f17bbc612a4151f0f2)|
-|Track the total number of moves made|-|-|
+|Track the total number of moves made|Alain|[Commit f1dc287](https://github.com/itsLaoMao/CS2430_Project4/commit/f1dc2870a392491f929c2c9eeb018efad5903011)|
 |Store the name/type of each square (GO, Property, Chance, Community Chest, Jail, Go to Jail, Railroad, Utility, etc.)|Alain|[Commit 2db4cce](https://github.com/itsLaoMao/CS2430_Project4/commit/2db4cce6cc78fb79817f04f17bbc612a4151f0f2)|
-|Track how many times the simulation lands on each square.|-|-|
+|Track how many times the simulation lands on each square.|Alain|[Commit f1dc287](https://github.com/itsLaoMao/CS2430_Project4/commit/f1dc2870a392491f929c2c9eeb018efad5903011)|
 |Represent Chance and Community Chest decks as shuffled collections with a discard pile and reshuffle when empty.|Alain|[Commit ecf87d0](https://github.com/itsLaoMao/CS2430_Project4/commit/ecf87d085cb4aa9032ce8cfa652eee444cf8cb6d)|
 
 
