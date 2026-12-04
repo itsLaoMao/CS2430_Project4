@@ -55,24 +55,19 @@ Extra Credit?
   - **Assigned To:** Alain
   - **Evidence:** GitHub repository initialized
 
-- [] **Task 2: UML file**
+- [x] **Task 2: UML file**
   - **Status:** Done
   - **Assigned To:** Ben
   - **Evidence:** docs/UML_diagram
-     
-- [] **Task 2.5: Pseudo-Code**
-  - **Status:** Done
-  - **Assigned To:** Gustavo
-  - **Evidence:** Commit ()
     
-- [] **Task 3:**
-  - **Status:** Pending
-  - **Assigned To:** Alain[x],Ben[x], Jose[]
-  - **Evidence:** File: src/main.py
+- [] **Task 3: Board and Player Class Implementation**
+  - **Status:** Working
+  - **Assigned To:** Alain[x],Ben[x],
+  - **Evidence:** File: src/Board.java, src/Player.java
      
-- [] **Task 4:**
-  - **Status:** Pending
-  - **Assigned To:** 
+- [] **Task 4: Test Cases**
+  - **Status:** Working
+  - **Assigned To: Gustavo [] ** 
   - **Evidence:** ()
 
 - [] **Task 5: Create report**
