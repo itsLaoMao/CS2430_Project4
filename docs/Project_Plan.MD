@@ -35,7 +35,7 @@ Implement a function/method that simulates one complete player turn under classi
 #Part 4 Batch Simulation and Data Collection
 |Task|Owner|Evidence|
 |-|-|-|
-|Simulation Driver|-|-|
+|Simulation Driver|Gustavo|In Progress|
 |Data Structure to store simulation runs|-|-|
 |-|-|-|
 
@@ -68,7 +68,7 @@ Extra Credit?
 - [] **Task 4: Test Cases**
   - **Status:** Working
   - **Assigned To: Gustavo [] ** 
-  - **Evidence:** ()
+  - **Evidence:** File: test case talk.png
 
 - [] **Task 5: Create report**
   - **Status:** Not Started
