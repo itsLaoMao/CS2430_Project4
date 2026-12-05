@@ -35,7 +35,7 @@ Implement a function/method that simulates one complete player turn under classi
 #Part 4 Batch Simulation and Data Collection
 |Task|Owner|Evidence|
 |-|-|-|
-|Simulation Driver|Gustavo|In Progress|
+|Simulation Driver|Gustavo|[In Progress](https://github.com/itsLaoMao/CS2430_Project4/commit/f99316b426849e81cca77dc3bb678e891aa1b41f)|
 |Data Structure to store simulation runs|-|-|
 |-|-|-|
 
