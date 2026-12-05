@@ -19,6 +19,10 @@ public class Tile {
         return landingCount;
     }
 
+    public void setLandingCount(int landingCount) {
+        this.landingCount = landingCount;
+    }
+
     public TileType getTileType() {
         return tileType;
     }
