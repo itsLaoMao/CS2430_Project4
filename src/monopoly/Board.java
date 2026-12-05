@@ -10,14 +10,14 @@ import java.util.List;
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
  * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards,
- * including a discard pile that gets reshuffled into a new and usuable deck when it empties
+ * including a discard pile that gets reshuffled into a new and usable deck when it empties
  * <p>
  * Board
  */
 public class Board {
 
     private int totalMovesMade;
-    private Tile[] tiles = new Tile[BOARD_SIZE];
+    private final Tile[] tiles = new Tile[BOARD_SIZE];
     public static final int BOARD_SIZE = 40;
     public static final int GO_SPACE_INDEX = 0;
     public static final int JAIL_SPACE_INDEX = 10;
@@ -146,10 +146,10 @@ public class Board {
         if(chanceDeck.isEmpty()){
             reshuffleChanceDeck();
         }
-        return chanceDeck.remove(chanceDeck.size() -1);
+        return chanceDeck.remove(chanceDeck.size() - 1);
     }
 
-    // discards the chance card after effect resoulution
+    // discards the chance card after effect resolution
     public void discardChance(ChanceCard card){
         if(card != null){
             chanceDiscard.add(card);
@@ -161,7 +161,7 @@ public class Board {
         if(communityChestDeck.isEmpty()){
             reshuffleCommunityChestDeck();
         }
-        return communityChestDeck.remove(communityChestDeck.size() -1);
+        return communityChestDeck.removeLast();
     }
 
     // discards community chest card after effect resolution
@@ -179,7 +179,7 @@ public class Board {
     }
 
     private void reshuffleCommunityChestDeck(){
-        communityChestDeck.addAll(communityChestDeck);
+        communityChestDeck.addAll(communityChestDiscard);
         communityChestDiscard.clear();
         Collections.shuffle(communityChestDeck);
     }
@@ -213,7 +213,5 @@ public class Board {
         }
         return validIndex;
     }
-
-
 }
 

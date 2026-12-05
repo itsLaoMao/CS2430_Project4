@@ -12,9 +12,12 @@ public class Player {
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
     private short exitJailTurnAmount;
+    private int playerPosition;
+    private static final Random RANDOM = new Random();
 
     public Player() {
         exitJailTurnAmount = 0;
+        playerPosition = 0;
     }
 
     /**
@@ -115,14 +118,16 @@ public class Player {
         return false;
     }
 
+    public void takeTurn(int playerPosition){
+        this.playerPosition = playerPosition;
+    }
+
     /**
      * rollDie rolls a die
      *
      * @return a number from 1 to 6
      */
     private int rollDie() {
-        Random rand = new Random();
-
-        return rand.nextInt(5) + 1;
+        return RANDOM.nextInt(6) + 1;
     }
 }
