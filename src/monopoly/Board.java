@@ -10,7 +10,7 @@ import java.util.List;
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
  * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards,
- * including a discard pile that gets reshuffled into a new and usuable deck when it empties
+ * including a discard pile that gets reshuffled into a new and usable deck when it empties
  * <p>
  * Board
  */
@@ -146,10 +146,10 @@ public class Board {
         if(chanceDeck.isEmpty()){
             reshuffleChanceDeck();
         }
-        return chanceDeck.removeLast();
+        return chanceDeck.remove(chanceDeck.size() - 1);
     }
 
-    // discards the chance card after effect resoulution
+    // discards the chance card after effect resolution
     public void discardChance(ChanceCard card){
         if(card != null){
             chanceDiscard.add(card);

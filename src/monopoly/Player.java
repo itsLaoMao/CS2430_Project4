@@ -12,10 +12,12 @@ public class Player {
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
     private short exitJailTurnAmount;
+    private int playerPosition;
     private static final Random RANDOM = new Random();
 
     public Player() {
         exitJailTurnAmount = 0;
+        playerPosition = 0;
     }
 
     /**
@@ -114,6 +116,10 @@ public class Player {
         // Staying in jail
         exitJailTurnAmount ++;
         return false;
+    }
+
+    public void takeTurn(int playerPosition){
+        this.playerPosition = playerPosition;
     }
 
     /**
