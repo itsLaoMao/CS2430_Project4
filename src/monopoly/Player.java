@@ -3,7 +3,23 @@ package src.monopoly;
 import java.util.Random;
 
 /**
- * The class Player is the player in the Monopoly Board Game
+ * <p>The class Player is the player in the Monopoly Board Game.
+ * When you instantiate the class it has no values you need to
+ * pass in because the program handles that for you.  The
+ * methods make it so you can change those values.<p>
+ *
+ * <p>There are 6 methods, 5 of them are public while the last one is
+ * private.<p>
+ *
+ * <p>The first two public methods are addGetOutOfJailFreeCardChance
+ * & addGetOutOfJailFreeCardCommC which adds a get out of jail free
+ * cards to the player.  Next there are exitJailStrategyA &
+ * exitJailStrategyB that are the different exit jail strategies.
+ * Last of the public classes there is the rollDice method that rolls
+ * the dice.<p>
+ *
+ * <p>The private method is the roll die method that just rolls a
+ * single die.<p>
  *
  * @author Benjamin Shaw
  */
@@ -11,9 +27,14 @@ public class Player {
 
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
-    private short exitJailTurnAmount;
+    private int exitJailTurnAmount;
 
+    /*
+     * Player Instantiates the class with predefined variables
+     */
     public Player() {
+        getOutOfJailChance = false;
+        getOutOfJailCommC = false;
         exitJailTurnAmount = 0;
     }
 
@@ -40,20 +61,8 @@ public class Player {
     }
 
     /**
-     * rollDice rolls the dice for the player
-     *
-     * @return the sum of the dice
-     */
-    public int rollDice() {
-
-        // There is two uses of random to make 2 "random" numbers for
-        // the dice.
-        return rollDie() + rollDie();
-    }
-
-    /**
      * exitJailStrategyA always has you get out, but you use $50 if you don't have
-     * a get out of jail card
+     * a get out of jail card.
      *
      * @return true
      */
@@ -113,6 +122,18 @@ public class Player {
         // Staying in jail
         exitJailTurnAmount ++;
         return false;
+    }
+
+    /**
+     * rollDice rolls the dice for the player.  It returns an array to
+     * then have the user to find the sum and see if the dice are doubles.
+     *
+     * @return the numbers of the two dice
+     */
+    public int[] rollDice() {
+        // There is two uses of random to make 2 "random" numbers for
+        // the dice.
+        return new int[]{rollDie(), rollDie()};
     }
 
     /**
