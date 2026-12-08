@@ -11,12 +11,16 @@ public class Player {
 
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
-    private short exitJailTurnAmount;
+    private short turnsInJail;
     private int playerPosition;
     private static final Random RANDOM = new Random();
 
+    private int die1;
+    private int die2;
+    private int doublesCounter = 0;
+
     public Player() {
-        exitJailTurnAmount = 0;
+        turnsInJail = 0;
         playerPosition = 0;
     }
 
@@ -43,15 +47,18 @@ public class Player {
     }
 
     /**
-     * rollDice rolls the dice for the player
+     * Rolls two six-sided die and returns their sum.
+     * Increments doublesCounter if doubles were rolled
      *
      * @return the sum of the dice
      */
     public int rollDice() {
+        die1 = RANDOM.nextInt(6) + 1;
+        die2 = RANDOM.nextInt(6) + 1;
+        if (die1 == die2)
+            doublesCounter++;
 
-        // There is two uses of random to make 2 "random" numbers for
-        // the dice.
-        return rollDie() + rollDie();
+        return die1 + die2;
     }
 
     /**
@@ -86,7 +93,7 @@ public class Player {
         // checking the get out of jail Chance card and using it
         if (getOutOfJailChance) {
 
-            exitJailTurnAmount = 0;
+            turnsInJail = 0;
             getOutOfJailChance = false;
             return true;
 
@@ -94,40 +101,27 @@ public class Player {
         // checking the get out of jail Community Chest card and using it
         else if (getOutOfJailCommC) {
 
-            exitJailTurnAmount = 0;
+            turnsInJail = 0;
             getOutOfJailCommC = false;
             return true;
 
         }
         // checking the amount of turns done if it is < 3 times
-        else if (exitJailTurnAmount == 3) {
+        else if (turnsInJail == 3) {
 
-            exitJailTurnAmount = 0;
+            turnsInJail = 0;
             return true;
 
         }
         // rolling the dice for doubles
-        else if (rollDie() == rollDie()){
+        else if (die1 == die2){
 
-            exitJailTurnAmount = 0;
+            turnsInJail = 0;
             return true;
         }
 
         // Staying in jail
-        exitJailTurnAmount ++;
+        turnsInJail++;
         return false;
-    }
-
-    public void takeTurn(int playerPosition){
-        this.playerPosition = playerPosition;
-    }
-
-    /**
-     * rollDie rolls a die
-     *
-     * @return a number from 1 to 6
-     */
-    private int rollDie() {
-        return RANDOM.nextInt(6) + 1;
     }
 }

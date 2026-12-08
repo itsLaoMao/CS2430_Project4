@@ -23,8 +23,7 @@ public class Board {
     public static final int JAIL_SPACE_INDEX = 10;
     public static final int GO_TO_JAIL_SPACE_INDEX = 30;
 
-    // This is a count that keeps track of the total number of landings per space
-    private int[] landingCounter = new int[BOARD_SIZE];
+    private int playerPosition = 0;
 
     //Chance and Community Chest decks that can be shuffled and reshuffled once their decks are empty
     private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
@@ -97,6 +96,14 @@ public class Board {
      */
     private void shuffleDeck(List<? extends Enum<?>> deck) {
         Collections.shuffle(deck);
+    }
+
+    public int getPlayerPosition() {
+        return playerPosition;
+    }
+
+    public TileType getPlayerPosTile() {
+        return tiles[playerPosition].getTileType();
     }
 
     /**
@@ -186,13 +193,14 @@ public class Board {
 
     /**
      * records the landing spot as a counter on the given tile
-     * need to be emphasized that this does not count as a turn 
+     * need to be emphasized that this does not count as a turn.
      * turns and landing on a tile multiple instances are independent of each other
-     * @param index
+     * @param index int
      */
     public void trackPlayerLanding(int index){
         int safeIndex = checkBound(index);
-        landingCounter[safeIndex]++;
+        playerPosition = safeIndex;
+        tiles[safeIndex].increaseLandingCount();
     }
 
     //increments the turn counter by one, called once per takeTurn() in Player
@@ -202,7 +210,7 @@ public class Board {
 
     /**
      * safety check method to ensure that no movements go out of bounds
-     * @param index
+     * @param index int
      * @return validIndex: a valid tile in the 40 index board.
      */
     public int checkBound(int index){
