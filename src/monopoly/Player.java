@@ -28,6 +28,7 @@ public class Player {
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
     private int exitJailTurnAmount;
+    private Random rand = new Random();
 
     /*
      * Player Instantiates the class with predefined variables
@@ -142,7 +143,6 @@ public class Player {
      * @return a number from 1 to 6
      */
     private int rollDie() {
-        Random rand = new Random();
 
         return rand.nextInt(5) + 1;
     }
