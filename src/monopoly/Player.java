@@ -8,18 +8,15 @@ import java.util.Random;
  * pass in because the program handles that for you.  The
  * methods make it so you can change those values.<p>
  *
- * <p>There are 6 methods, 5 of them are public while the last one is
- * private.<p>
+ * <p>There are 6 methods and all 6 of them are public.<p>
  *
  * <p>The first two public methods are addGetOutOfJailFreeCardChance
  * & addGetOutOfJailFreeCardCommC which adds a get out of jail free
  * cards to the player.  Next there are exitJailStrategyA &
  * exitJailStrategyB that are the different exit jail strategies.
- * Last of the public classes there is the rollDice method that rolls
- * the dice.<p>
- *
- * <p>The private method is the roll die method that just rolls a
- * single die.<p>
+ * There is the rollDice method that rolls the dice.  The last
+ * method is the checkDoubles method that checks if you got doubles
+ * based on your last roll of the dice using the rollDice method.<p>
  *
  * @author Benjamin Shaw
  */
@@ -28,15 +25,20 @@ public class Player {
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
     private int exitJailTurnAmount;
-    private Random rand = new Random();
+    private final Random rand;
+    private int die1;
+    private int die2;
 
-    /*
+    /**
      * Player Instantiates the class with predefined variables
      */
     public Player() {
         getOutOfJailChance = false;
         getOutOfJailCommC = false;
         exitJailTurnAmount = 0;
+        rand = new Random();
+        die1 = 0;
+        die2 = 0;
     }
 
     /**
@@ -45,7 +47,7 @@ public class Player {
     public void addGetOutOfJailFreeCardChance(){
         // you cannot have more than 1 get out of jail free card of this type.
         if (getOutOfJailChance) {
-            throw new IllegalArgumentException("You cannot have a second get out of jail Chance card!");
+            throw new IllegalStateException("You cannot have a second get out of jail Chance card!");
         }
         getOutOfJailChance = true;
     }
@@ -56,7 +58,7 @@ public class Player {
     public void addGetOutOfJailFreeCardCommC() {
         // you cannot have more than 1 get out of jail free card of this type.
         if (getOutOfJailCommC) {
-            throw new IllegalArgumentException("You cannot have a second get out of jail Community Chest card!");
+            throw new IllegalStateException("You cannot have a second get out of jail Community Chest card!");
         }
         getOutOfJailCommC = true;
     }
@@ -65,9 +67,9 @@ public class Player {
      * exitJailStrategyA always has you get out, but you use $50 if you don't have
      * a get out of jail card.
      *
-     * @return true
+     * @return rolled number
      */
-    public Boolean exitJailStrategyA(){
+    public int exitJailStrategyA(){
 
         // checking if there is a get out of jail chance card
         if (getOutOfJailChance)
@@ -78,7 +80,7 @@ public class Player {
             getOutOfJailCommC = false;
 
         // returning true for all instances
-        return true;
+        return rollDice();
     }
 
     /**
@@ -86,64 +88,73 @@ public class Player {
      * You start with your get out of jail free card(s) if you have any and then roll
      * until you are in jail longer than 3 turns and are forced to pay $50 to get out.
      *
-     * @return false unless the conditions meet
+     * @return rolled number to go or 0 to stay in jail
      */
-    public Boolean exitJailStrategyB(){
+    public int exitJailStrategyB(){
+
+        int roll = rollDice();
 
         // checking the get out of jail Chance card and using it
         if (getOutOfJailChance) {
 
             exitJailTurnAmount = 0;
             getOutOfJailChance = false;
-            return true;
-
         }
         // checking the get out of jail Community Chest card and using it
         else if (getOutOfJailCommC) {
 
             exitJailTurnAmount = 0;
             getOutOfJailCommC = false;
-            return true;
-
         }
         // checking the amount of turns done if it is < 3 times
         else if (exitJailTurnAmount == 3) {
 
             exitJailTurnAmount = 0;
-            return true;
-
         }
         // rolling the dice for doubles
-        else if (rollDie() == rollDie()){
+        else if (checkDoubles()) {
 
             exitJailTurnAmount = 0;
-            return true;
+        } else {
+            // Staying in jail
+            roll = 0;
+            exitJailTurnAmount ++;
         }
 
         // Staying in jail
         exitJailTurnAmount ++;
-        return false;
+        return roll;
     }
 
     /**
-     * rollDice rolls the dice for the player.  It returns an array to
-     * then have the user to find the sum and see if the dice are doubles.
+     * rollDice rolls the dice for the player.  It returns an int to
+     * get an answer.  To check if you got doubles you call the
+     * checkDoubles method that uses the stored values that are
+     * generated from rolling the dice.
      *
      * @return the numbers of the two dice
      */
-    public int[] rollDice() {
+    public int rollDice() {
+
         // There is two uses of random to make 2 "random" numbers for
         // the dice.
-        return new int[]{rollDie(), rollDie()};
+        die1 = rand.nextInt(6) + 1;
+        die2 = rand.nextInt(6) + 1;
+
+        return die1 + die2;
     }
 
     /**
-     * rollDie rolls a die
+     * Checking if there are doubles rolled after rolling the dice
      *
-     * @return a number from 1 to 6
+     * @return if dice equal each other
      */
-    private int rollDie() {
+    public boolean checkDoubles(){
 
-        return rand.nextInt(5) + 1;
+        if (die1 == 0)
+            throw new IllegalStateException("You have to roll your dice once before you can check for doubles.");
+
+        return die1 == die2;
     }
+
 }
