@@ -1,16 +1,9 @@
 package src.monopoly;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
 /**
  * This class acts as the board for the monopoly game, A standard 40 space board
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
- * Manages the additional mechanics of Chance and Community Chest decks as collection of shuffled cards,
- * including a discard pile that gets reshuffled into a new and usable deck when it empties
  * <p>
  * Board
  */
@@ -25,16 +18,8 @@ public class Board {
 
     private int playerPosition = 0;
 
-    //Chance and Community Chest decks that can be shuffled and reshuffled once their decks are empty
-    private List<ChanceCard> chanceDeck = new ArrayList<ChanceCard>();
-    private List<ChanceCard> chanceDiscard = new ArrayList<ChanceCard>();
-    private List<CommunityChestCard> communityChestDeck = new ArrayList<CommunityChestCard>();
-    private List<CommunityChestCard> communityChestDiscard = new ArrayList<CommunityChestCard>();
-
     public Board() {
         initializeBoard();
-        initializeDeck(chanceDeck, ChanceCard.values());
-        initializeDeck(communityChestDeck, CommunityChestCard.values());
     }
 
     /**
@@ -84,111 +69,12 @@ public class Board {
         tiles[39] = new Tile("Boardwalk", 0, TileType.PROPERTY);
     }
 
-    private <E extends Enum<E>> void initializeDeck(List<E> deck, E[] cards) {
-        deck.addAll(Arrays.asList(cards));
-        shuffleDeck(deck);
-    }
-
-    /**
-     * Shuffles the deck that is passed to it. Takes any Enum based List as a parameter
-     *
-     * @param deck any Enum based List
-     */
-    private void shuffleDeck(List<? extends Enum<?>> deck) {
-        Collections.shuffle(deck);
-    }
-
     public int getPlayerPosition() {
         return playerPosition;
     }
 
     public TileType getPlayerPosTile() {
         return tiles[playerPosition].getTileType();
-    }
-
-    /**
-     * A list of cards in the Chance Deck that strictly advance or move the player back spaces
-     * ChanceCard
-     */
-    public enum ChanceCard {
-        ADVANCE_TO_BOARDWALK,
-        ADVANCE_TO_GO,
-        ADVANCE_TO_ILLINOIS_AVENUE,
-        ADVANCE_TO_ST_CHARLES_PLACE,
-        ADVANCE_TO_NEAREST_RAILROAD_ONE,
-        ADVANCE_TO_NEAREST_RAILROAD_TWO,
-        ADVANCE_TO_NEAREST_UTILITY,
-        BANK_DIVIDEND,
-        GET_OUT_OF_JAIL_FREE,
-        GO_BACK_THREE_SPACES,
-        GO_TO_JAIL,
-        GENERAL_REPAIRS,
-        SPEEDING_FINE,
-        ADVANCE_TO_READING_RAILROAD,
-        CHAIRMAN_OF_THE_BOARD,
-        BUILDING_LOAN_MATURES
-    }
-
-    public enum CommunityChestCard {
-        ADVANCE_TO_GO,
-        BANK_ERROR,
-        DOCTORS_FEE,
-        SALE_OF_STOCK,
-        GET_OUT_OF_JAIL_FREE,
-        GO_TO_JAIL,
-        HOLIDAY_FUND,
-        INCOME_TAX_REFUND,
-        BIRTHDAY,
-        LIFE_INSURANCE,
-        HOSPITAL_FEES,
-        SCHOOL_FEES,
-        CONSULTANCY_FEE,
-        STREET_REPAIRS,
-        BEAUTY_CONTEST,
-        INHERITANCE
-    }
-
-    // draw a card from chance
-    public ChanceCard drawChance(){
-        if(chanceDeck.isEmpty()){
-            reshuffleChanceDeck();
-        }
-        return chanceDeck.remove(chanceDeck.size() - 1);
-    }
-
-    // discards the chance card after effect resolution
-    public void discardChance(ChanceCard card){
-        if(card != null){
-            chanceDiscard.add(card);
-        }
-    }
-
-    // draw a card from the community chest
-    public CommunityChestCard drawCommunityChestCard(){
-        if(communityChestDeck.isEmpty()){
-            reshuffleCommunityChestDeck();
-        }
-        return communityChestDeck.removeLast();
-    }
-
-    // discards community chest card after effect resolution
-    public void discardCommunityChest(CommunityChestCard card){
-        if(card != null){
-            communityChestDiscard.add(card);
-        }
-    }
-
-    // methods that reshuffle chance and community chest decks once the discard pile is full
-    private void reshuffleChanceDeck(){
-        chanceDeck.addAll(chanceDiscard);
-        chanceDiscard.clear();
-        Collections.shuffle(chanceDeck);
-    }
-
-    private void reshuffleCommunityChestDeck(){
-        communityChestDeck.addAll(communityChestDiscard);
-        communityChestDiscard.clear();
-        Collections.shuffle(communityChestDeck);
     }
 
     /**
