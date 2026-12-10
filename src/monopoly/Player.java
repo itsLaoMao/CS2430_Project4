@@ -11,7 +11,8 @@ public class Player {
 
     private boolean getOutOfJailChance;
     private boolean getOutOfJailCommC;
-    private short turnsInJail;
+    private boolean intJail;
+    private int turnsInJail;
     private int playerPosition;
     private static final Random RANDOM = new Random();
 
@@ -133,7 +134,7 @@ public class Player {
         this.playerPosition = playerPosition;
     }
 
-    public void setDoublesCounter(int doublesCounter) {
-        this.doublesCounter = doublesCounter;
+    public void resetDoublesCounter() {
+        doublesCounter = 0;
     }
 }
