@@ -37,10 +37,10 @@
 - [in the progress] <Implementing JUnit> — Evidence:
 
 **Completed work**
-- <in the process for contribution> — Evidence: <https://github.com/chiimao/CS2430_ProjectTwo/commit/7c27367c686ea272facf2839919e2d88a4dd3784>
+- <in the process for contribution> — Evidence: 
 
 **Collaboration / support**
-- <pseudocode part2> — Evidence: <https://github.com/chiimao/CS2430_ProjectTwo/commit/23f000885b596da2104c1a4848cc026d9708e1ce>
+- <pseudocode part2> — Evidence:
 
 ---
 
