@@ -13,12 +13,11 @@
 - **Submission Date:** December 11, 2026
 
 ## Evidence Link Conventions (choose one and be consistent)
-- Commits: `https://github.com/chiimao/CS2430_ProjectTwo/commit<hash>`
-- PRs: `https://github.com/chiimao/CS2430_ProjectTwo/pulls/<num>`
-- Issues: `https://github.com/chiimao/CS2430_ProjectTwo/issues`
+- Commits: `https://github.com/itsLaoMao/CS2430_Project4/commit<hash>`
+- PRs: `https://github.com/itsLaoMao/CS2430_Project4/pulls/<num>`
+- Issues: `https://github.com/itsLaoMao/CS2430_Project4/issues`
 - Files: `/<path/from/repo/root>`
-- Meeting notes: `/docs/meeting-note`
-- Screenshots/logs: `/docs/evidence/<name>.png`
+- Screenshots/logs: `/docs/<name>.png`
 
 ---
 
@@ -46,10 +45,10 @@
 
 ### Alain Sourivong <GitHub itsLaoMao>
 **Primary responsibilities**
-- [done] <Board Class> — Evidence: 
-- [done] <Github Repo Launched> — Evidence:
-- [in the process] <Formatting the repo>
-- [in the process] <working on report>
+- [done] Board Class — Evidence: 
+- [done] Github Repo Launched — Evidence:
+- [in the process] Formatting the repo
+- [in the process] working on report
 
 ---
 
