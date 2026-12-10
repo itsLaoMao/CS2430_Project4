@@ -30,5 +30,13 @@ public class Tile {
     public void landingTracker() {
         landingCount++;
     }
+
+    @Override
+    public String toString() {
+        return "Tile{" +
+                "name='" + name + '\'' +
+                ", landingCount=" + landingCount +
+                '}';
+    }
 }
 

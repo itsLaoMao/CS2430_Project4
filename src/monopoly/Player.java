@@ -124,4 +124,16 @@ public class Player {
         turnsInJail++;
         return false;
     }
+
+    public int getPlayerPosition() {
+        return playerPosition;
+    }
+
+    public void setPlayerPosition(int playerPosition) {
+        this.playerPosition = playerPosition;
+    }
+
+    public void setDoublesCounter(int doublesCounter) {
+        this.doublesCounter = doublesCounter;
+    }
 }

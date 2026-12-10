@@ -1,5 +1,7 @@
 package src.monopoly;
 
+import java.util.Arrays;
+
 /**
  * This class acts as the board for the monopoly game, A standard 40 space board
  * Along with it this class will store the names/type of each square
@@ -15,8 +17,6 @@ public class Board {
     public static final int GO_SPACE_INDEX = 0;
     public static final int JAIL_SPACE_INDEX = 10;
     public static final int GO_TO_JAIL_SPACE_INDEX = 30;
-
-    private int playerPosition = 0;
 
     public Board() {
         initializeBoard();
@@ -69,12 +69,12 @@ public class Board {
         tiles[39] = new Tile("Boardwalk", 0, TileType.PROPERTY);
     }
 
-    public int getPlayerPosition() {
-        return playerPosition;
+    public TileType getTileType(int tileIndex) {
+        return tiles[tileIndex].getTileType();
     }
 
-    public TileType getPlayerPosTile() {
-        return tiles[playerPosition].getTileType();
+    public Tile[] getTiles() {
+        return Arrays.copyOf(tiles, tiles.length);
     }
 
     /**
@@ -85,11 +85,10 @@ public class Board {
      */
     public void trackPlayerLanding(int index){
         int safeIndex = checkBound(index);
-        playerPosition = safeIndex;
         tiles[safeIndex].increaseLandingCount();
     }
 
-    //increments the turn counter by one, called once per takeTurn() in Player
+    //increments the turn counter by one, called once per takeTurn() in Driver
     public void trackPlayerTurn(){
         totalMovesMade++;
     }
