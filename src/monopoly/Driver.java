@@ -1,7 +1,5 @@
 package src.monopoly;
 
-import java.util.NoSuchElementException;
-
 public class Driver {
     private final JailStrategy strategy;
     private final Board board;
@@ -131,6 +129,9 @@ public class Driver {
 
     private boolean resolveCommunityChest() {
         CommunityChestCard drawnCard = communityChestDeck.draw();
+        if (drawnCard != CommunityChestCard.GET_OUT_OF_JAIL_FREE) {
+            communityChestDeck.discard(drawnCard);
+        }
         return switch (drawnCard) {
             case ADVANCE_TO_GO -> {
                 player.setPlayerPosition(Board.GO_INDEX);
