@@ -79,23 +79,7 @@ public class Board {
     public Tile[] getTiles() {
         return Arrays.copyOf(tiles, tiles.length);
     }
-
-    /**
-     * records the landing spot as a counter on the given tile
-     * need to be emphasized that this does not count as a turn.
-     * turns and landing on a tile multiple instances are independent of each other
-     * @param index int
-     */
-    public void trackPlayerLanding(int index){
-        int safeIndex = checkBound(index);
-        tiles[safeIndex].increaseLandingCount();
-    }
-
-    //increments the turn counter by one, called once per takeTurn() in Driver
-    public void trackPlayerTurn(){
-        totalMovesMade++;
-    }
-
+    
     /**
      * safety check method to ensure that no movements go out of bounds
      * @param index int

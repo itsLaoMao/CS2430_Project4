@@ -6,6 +6,7 @@ public class Driver {
     private final JailStrategy strategy;
     private final Board board;
     private final Player player;
+    private LandingCount landingCount = new LandingCount();
     private final Deck<ChanceCard> chanceDeck;
     private final Deck<CommunityChestCard> communityChestDeck;
 
@@ -35,7 +36,7 @@ public class Driver {
     }
 
     private void takeTurn() {
-        board.trackPlayerTurn();
+        landingCount.trackPlayerTurn();
         player.resetDoublesCounter();
         if (player.isInJail()) {
             jailTurn();
@@ -53,7 +54,7 @@ public class Driver {
                 player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + diceRoll));
                 resolveSpace();
             }
-            board.trackPlayerLanding(player.getPlayerPosition());
+            landingCount.trackPlayerLanding(player.getPlayerPosition());
         } while (player.getRolledDoubles() && !player.isInJail());
     }
 
@@ -171,7 +172,7 @@ public class Driver {
         } else if (strategy == JailStrategy.B) {
             //do strategy b
         }
-        board.trackPlayerLanding(player.getPlayerPosition());
+        landingCount.trackPlayerLanding(player.getPlayerPosition());
     }
 
     private void results() {
