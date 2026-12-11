@@ -1,7 +1,5 @@
 package src.monopoly;
 
-import java.util.NoSuchElementException;
-
 public class Driver {
     private final JailStrategy strategy;
     private final Board board;
@@ -18,18 +16,7 @@ public class Driver {
         communityChestDeck = new Deck<>(CommunityChestCard.values());
     }
 
-    public static void main(String[] args) {
-        Driver driverA = new Driver(JailStrategy.A);
-        Driver driverB = new Driver(JailStrategy.B);
-
-        driverA.run(10000);
-        driverB.run(10000);
-
-        driverA.results();
-        driverB.results();
-    }
-
-    private void run(int turns) {
+    public void run(int turns) {
         for (int i = 0; i < turns; i++) {
             takeTurn();
         }
@@ -132,6 +119,9 @@ public class Driver {
 
     private boolean resolveCommunityChest() {
         CommunityChestCard drawnCard = communityChestDeck.draw();
+        if (drawnCard != CommunityChestCard.GET_OUT_OF_JAIL_FREE) {
+            communityChestDeck.discard(drawnCard);
+        }
         return switch (drawnCard) {
             case ADVANCE_TO_GO -> {
                 player.setPlayerPosition(Board.GO_INDEX);
@@ -166,7 +156,8 @@ public class Driver {
     }
 
     private void jailTurn() {
-        player.rollDice();
+        int jailRoll = 0;
+        JailOutcome outcome;
         if (strategy == JailStrategy.A) {
             //do strategy a
         } else if (strategy == JailStrategy.B) {

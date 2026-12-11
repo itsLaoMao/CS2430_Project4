@@ -3,9 +3,20 @@ package src.monopoly;
 import java.util.Random;
 
 /**
- * The class Player is the player in the Monopoly Board Game
+ * <p>The class Player is the player in the Monopoly Board Game.
+ * When you instantiate the class it has no values you need to
+ * pass in because the program handles that for you.  The
+ * methods make it so you can change those values.<p>
  *
- * @author Benjamin Shaw
+ * <p>The first two public methods are addGetOutOfJailFreeCardChance
+ * & addGetOutOfJailFreeCardCommC which adds a get out of jail free
+ * cards to the player.  Next there are exitJailStrategyA &
+ * exitJailStrategyB that are the different exit jail strategies.
+ * There is the rollDice method that rolls the dice.  The last
+ * method is the checkDoubles method that checks if you got doubles
+ * based on your last roll of the dice using the rollDice method.<p>
+ *
+ * @author Benjamin Shaw & Gustavo
  */
 public class Player {
 
@@ -17,10 +28,11 @@ public class Player {
     private boolean rolledDoubles;
     private static final Random RANDOM = new Random();
 
-    private int die1;
-    private int die2;
     private int doublesCounter = 0;
 
+    /**
+     * Player Instantiates the class with predefined variables
+     */
     public Player() {
         turnsInJail = 0;
         playerPosition = 0;
@@ -32,7 +44,7 @@ public class Player {
     public void addGetOutOfJailFreeCardChance(){
         // you cannot have more than 1 get out of jail free card of this type.
         if (getOutOfJailChance) {
-            throw new IllegalArgumentException("You cannot have a second get out of jail Chance card!");
+            throw new IllegalStateException("You cannot have a second get out of jail Chance card!");
         }
         getOutOfJailChance = true;
     }
@@ -43,7 +55,7 @@ public class Player {
     public void addGetOutOfJailFreeCardCommC() {
         // you cannot have more than 1 get out of jail free card of this type.
         if (getOutOfJailCommC) {
-            throw new IllegalArgumentException("You cannot have a second get out of jail Community Chest card!");
+            throw new IllegalStateException("You cannot have a second get out of jail Community Chest card!");
         }
         getOutOfJailCommC = true;
     }
@@ -55,8 +67,8 @@ public class Player {
      * @return the sum of the dice
      */
     public int rollDice() {
-        die1 = RANDOM.nextInt(6) + 1;
-        die2 = RANDOM.nextInt(6) + 1;
+        int die1 = RANDOM.nextInt(6) + 1;
+        int die2 = RANDOM.nextInt(6) + 1;
         if (die1 == die2) {
             rolledDoubles = true;
             doublesCounter++;
@@ -69,22 +81,21 @@ public class Player {
 
     /**
      * exitJailStrategyA always has you get out, but you use $50 if you don't have
-     * a get out of jail card
+     * a get out of jail card.
      *
-     * @return true
+     * @return rolled number
      */
-    public Boolean exitJailStrategyA(){
-
+    public JailOutcome exitJailStrategyA(){
         // checking if there is a get out of jail chance card
-        if (getOutOfJailChance)
+        if (getOutOfJailChance) {
             getOutOfJailChance = false;
-
-        //checking if there is a get out of jail Comm Chest card
-        else if (getOutOfJailCommC)
+            return JailOutcome.USED_CHANCE_CARD;
+        }else if (getOutOfJailCommC) {
             getOutOfJailCommC = false;
+            return JailOutcome.USED_COMMUNITY_CARD;
+        }
 
-        // returning true for all instances
-        return true;
+        return JailOutcome.PAID_FINE;
     }
 
     /**
@@ -92,43 +103,32 @@ public class Player {
      * You start with your get out of jail free card(s) if you have any and then roll
      * until you are in jail longer than 3 turns and are forced to pay $50 to get out.
      *
-     * @return false unless the conditions meet
+     * @return rolled number to go or 0 to stay in jail
      */
-    public Boolean exitJailStrategyB(){
-
-        // checking the get out of jail Chance card and using it
+    public JailOutcome exitJailStrategyB(){
         if (getOutOfJailChance) {
-
             turnsInJail = 0;
             getOutOfJailChance = false;
-            return true;
-
+            return JailOutcome.USED_CHANCE_CARD;
         }
         // checking the get out of jail Community Chest card and using it
         else if (getOutOfJailCommC) {
-
             turnsInJail = 0;
             getOutOfJailCommC = false;
-            return true;
-
+            return JailOutcome.USED_COMMUNITY_CARD;
         }
-        // checking the amount of turns done if it is < 3 times
-        else if (turnsInJail == 3) {
-
+        else if (getRolledDoubles()) {
             turnsInJail = 0;
-            return true;
-
+            return JailOutcome.ROLLED_DOUBLES;
         }
-        // rolling the dice for doubles
-        else if (die1 == die2){
-
+        else if (turnsInJail == 2) {
             turnsInJail = 0;
-            return true;
+            return JailOutcome.FORCE_PAID_FINE;
         }
 
         // Staying in jail
-        turnsInJail++;
-        return false;
+        turnsInJail ++;
+        return JailOutcome.STAYED_IN_JAIL;
     }
 
     public int getPlayerPosition() {
