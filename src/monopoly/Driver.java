@@ -34,14 +34,25 @@ public class Driver {
 
     private void takeTurn() {
         board.trackPlayerTurn();
+        player.resetDoublesCounter();
         if (player.isInJail()) {
             jailTurn();
         } else {
-            player.resetDoublesCounter();
-            player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + player.rollDice()));
-            resolveSpace();
-            board.trackPlayerLanding(player.getPlayerPosition());
+            normalTurn();
         }
+    }
+
+    private void normalTurn() {
+        do {
+            int diceRoll = player.rollDice();
+            if (player.getDoublesCounter() == 3) {
+                goToJail();
+            } else {
+                player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + diceRoll));
+                resolveSpace();
+            }
+            board.trackPlayerLanding(player.getPlayerPosition());
+        }while (player.getRolledDoubles() && !player.isInJail());
     }
 
     private void resolveSpace() {

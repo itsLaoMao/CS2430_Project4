@@ -14,6 +14,7 @@ public class Player {
     private boolean inJail;
     private int turnsInJail;
     private int playerPosition;
+    private boolean rolledDoubles;
     private static final Random RANDOM = new Random();
 
     private int die1;
@@ -56,8 +57,12 @@ public class Player {
     public int rollDice() {
         die1 = RANDOM.nextInt(6) + 1;
         die2 = RANDOM.nextInt(6) + 1;
-        if (die1 == die2)
+        if (die1 == die2) {
+            rolledDoubles = true;
             doublesCounter++;
+        } else {
+            rolledDoubles = false;
+        }
 
         return die1 + die2;
     }
@@ -144,5 +149,13 @@ public class Player {
 
     public void setInJail(boolean inJail) {
         this.inJail = inJail;
+    }
+
+    public int getDoublesCounter() {
+        return doublesCounter;
+    }
+
+    public boolean getRolledDoubles() {
+        return rolledDoubles;
     }
 }
