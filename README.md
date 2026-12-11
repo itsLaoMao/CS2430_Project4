@@ -5,8 +5,7 @@
 
 * Alain Sourivong 
 * Benjamin Shaw 
-* Gustavo Cabral  
-* Jose Lopez Sepulveda
+* Gustavo Cabral
 
 ---
 
@@ -75,4 +74,42 @@ In this project the main focus is strictly on board movement, dice rolls, Chance
 * Highlight convergence behavior and any noticeable anomalies.  
 <br>
 
+### File Structure
+
+```
+CS2430-Project4/
+├── src/
+│   ├── Main.java             # Entry point  
+│   ├── Board.java            # 40-space board
+│   ├── Player.java           # Dice management, movement rules, and jail-exit strategies
+│   ├── Tile.java        
+│   ├── TileType.java
+│   ├── Driver.java              
+
+├── results/                  # Generated output (created at runtime, gitignored)
+│   ├── 
+│   └── 
+├── docs/
+│   ├── CONTRIBUTIONS.md
+│   └── DesignNotes.md
+│   └── PseudoCode.md
+│   └── UML_diagram
+│   └── test case talk.png
+│   └── Project_Plan.md
+```
+
+## Prerequisites
+- Java Development Kit (JDK) 25 or higher
+- IDE: IntelliJ IDEA or any Java compatible IDE
+
 ---
+
+## Building and Running
+
+Compile and run from the **project root directory**:
+
+```bash
+javac src/*.java
+java -cp . src.Main
+```
+
