@@ -34,17 +34,34 @@ public class Driver {
 
     private void takeTurn() {
         board.trackPlayerTurn();
-        player.resetDoublesCounter();
-        player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + player.rollDice()));
-        board.trackPlayerLanding(player.getPlayerPosition());
+        if (player.isInJail()) {
+            jailTurn();
+        } else {
+            player.resetDoublesCounter();
+            player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + player.rollDice()));
+            resolveSpace();
+            board.trackPlayerLanding(player.getPlayerPosition());
+        }
     }
 
     private void resolveSpace() {
-        //TODO
+        switch (board.getTileType(player.getPlayerPosition())) {
+            case CHANCE:
+                resolveChance();
+                break;
+            case COMMUNITY_CHEST:
+                resolveCommunityChest();
+                break;
+            case GO_TO_JAIL:
+                goToJail();
+                break;
+            default:
+                break;
+        }
     }
 
     private void resolveChance() {
-        //TODO
+
     }
 
     private void resolveCommunityChest() {
@@ -52,11 +69,19 @@ public class Driver {
     }
 
     private void goToJail() {
-        //TODO
+        player.setPlayerPosition(Board.JAIL_SPACE_INDEX);
+        player.setInJail(true);
     }
 
     private void jailTurn() {
-        //TODO
+        player.resetDoublesCounter();
+        player.rollDice();
+        if(strategy == JailStrategy.A) {
+            //do strategy a
+        } else if (strategy == JailStrategy.B) {
+            //do strategy b
+        }
+        board.trackPlayerLanding(player.getPlayerPosition());
     }
 
     private void results() {
@@ -69,7 +94,7 @@ public class Driver {
             tilesLanded += tile.getLandingCount();
         }
         System.out.println("Player Turns: " + board.getTotalMovesMade());
-        System.out.println("Total Landings: " + board.getTotalMovesMade());
+        System.out.println("Total Landings: " + tilesLanded);
         System.out.println();
     }
 }
