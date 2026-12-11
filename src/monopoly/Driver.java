@@ -60,14 +60,14 @@ public class Driver {
     private void resolveSpace() {
         switch (board.getTileType(player.getPlayerPosition())) {
             case CHANCE:
-                if(resolveChance()) {
+                if (resolveChance()) {
                     resolveSpace();
                 }
                 break;
             case COMMUNITY_CHEST:
                 if (resolveCommunityChest()) {
-    resolveSpace();
-            }
+                    resolveSpace();
+                }
                 break;
             case GO_TO_JAIL:
                 goToJail();
@@ -130,8 +130,24 @@ public class Driver {
     }
 
     private boolean resolveCommunityChest() {
-
-        return false;
+        CommunityChestCard drawnCard = communityChestDeck.draw();
+        return switch (drawnCard) {
+            case ADVANCE_TO_GO -> {
+                player.setPlayerPosition(Board.GO_INDEX);
+                yield true;
+            }
+            case GET_OUT_OF_JAIL_FREE -> {
+                player.addGetOutOfJailFreeCardCommC();
+                yield false;
+            }
+            case GO_TO_JAIL -> {
+                goToJail();
+                yield false;
+            }
+            case BANK_ERROR, DOCTORS_FEE, SALE_OF_STOCK, HOLIDAY_FUND, INCOME_TAX_REFUND,
+                 BIRTHDAY, LIFE_INSURANCE, HOSPITAL_FEES, SCHOOL_FEES, CONSULTANCY_FEE,
+                 STREET_REPAIRS, BEAUTY_CONTEST, INHERITANCE -> false;
+        };
     }
 
     private int nearestTile(TileType tileType) {
