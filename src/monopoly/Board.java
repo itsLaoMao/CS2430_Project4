@@ -10,17 +10,16 @@ import java.util.Arrays;
  * Board
  */
 public class Board {
-
-    public int getTotalMovesMade() {
-        return totalMovesMade;
-    }
-
     private int totalMovesMade;
     private final Tile[] tiles = new Tile[BOARD_SIZE];
     public static final int BOARD_SIZE = 40;
-    public static final int GO_SPACE_INDEX = 0;
-    public static final int JAIL_SPACE_INDEX = 10;
-    public static final int GO_TO_JAIL_SPACE_INDEX = 30;
+    public static final int GO_INDEX = 0;
+    public static final int READING_RAILROAD_INDEX = 5;
+    public static final int JAIL_INDEX = 10;
+    public static final int ST_CHARLES_PLACE_INDEX = 11;
+    public static final int ILLINOIS_AVENUE_INDEX = 24;
+    public static final int GO_TO_JAIL_INDEX = 30;
+    public static final int BOARD_WALK_INDEX = 39;
 
     public Board() {
         initializeBoard();
@@ -109,6 +108,10 @@ public class Board {
             validIndex += BOARD_SIZE;
         }
         return validIndex;
+    }
+
+    public int getTotalMovesMade() {
+        return totalMovesMade;
     }
 }
 

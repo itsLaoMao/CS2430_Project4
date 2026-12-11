@@ -1,5 +1,7 @@
 package src.monopoly;
 
+import java.util.NoSuchElementException;
+
 public class Driver {
     private final JailStrategy strategy;
     private final Board board;
@@ -16,8 +18,8 @@ public class Driver {
     }
 
     public static void main(String[] args) {
-        Driver driverA = new  Driver(JailStrategy.A);
-        Driver driverB = new  Driver(JailStrategy.B);
+        Driver driverA = new Driver(JailStrategy.A);
+        Driver driverB = new Driver(JailStrategy.B);
 
         driverA.run(10000);
         driverB.run(10000);
@@ -52,16 +54,20 @@ public class Driver {
                 resolveSpace();
             }
             board.trackPlayerLanding(player.getPlayerPosition());
-        }while (player.getRolledDoubles() && !player.isInJail());
+        } while (player.getRolledDoubles() && !player.isInJail());
     }
 
     private void resolveSpace() {
         switch (board.getTileType(player.getPlayerPosition())) {
             case CHANCE:
-                resolveChance();
+                if(resolveChance()) {
+                    resolveSpace();
+                }
                 break;
             case COMMUNITY_CHEST:
-                resolveCommunityChest();
+                if (resolveCommunityChest()) {
+    resolveSpace();
+            }
                 break;
             case GO_TO_JAIL:
                 goToJail();
@@ -71,23 +77,80 @@ public class Driver {
         }
     }
 
-    private void resolveChance() {
-
+    private boolean resolveChance() {
+        ChanceCard drawnCard = chanceDeck.draw();
+        if (drawnCard != ChanceCard.GET_OUT_OF_JAIL_FREE) {
+            chanceDeck.discard(drawnCard);
+        }
+        return switch (drawnCard) {
+            case GET_OUT_OF_JAIL_FREE -> {
+                player.addGetOutOfJailFreeCardChance();
+                yield false;
+            }
+            case ADVANCE_TO_BOARDWALK -> {
+                player.setPlayerPosition(Board.BOARD_WALK_INDEX);
+                yield true;
+            }
+            case ADVANCE_TO_GO -> {
+                player.setPlayerPosition(Board.GO_INDEX);
+                yield true;
+            }
+            case ADVANCE_TO_ILLINOIS_AVENUE -> {
+                player.setPlayerPosition(Board.ILLINOIS_AVENUE_INDEX);
+                yield true;
+            }
+            case ADVANCE_TO_ST_CHARLES_PLACE -> {
+                player.setPlayerPosition(Board.ST_CHARLES_PLACE_INDEX);
+                yield true;
+            }
+            case ADVANCE_TO_READING_RAILROAD -> {
+                player.setPlayerPosition(Board.READING_RAILROAD_INDEX);
+                yield true;
+            }
+            case ADVANCE_TO_NEAREST_RAILROAD_ONE, ADVANCE_TO_NEAREST_RAILROAD_TWO -> {
+                player.setPlayerPosition(nearestTile(TileType.RAILROAD));
+                yield true;
+            }
+            case ADVANCE_TO_NEAREST_UTILITY -> {
+                player.setPlayerPosition(nearestTile(TileType.UTILITY));
+                yield true;
+            }
+            case GO_BACK_THREE_SPACES -> {
+                player.setPlayerPosition(board.checkBound(player.getPlayerPosition() - 3));
+                yield true;
+            }
+            case GO_TO_JAIL -> {
+                goToJail();
+                yield false;
+            }
+            case BANK_DIVIDEND, GENERAL_REPAIRS,
+                 SPEEDING_FINE, CHAIRMAN_OF_THE_BOARD,
+                 BUILDING_LOAN_MATURES -> false;
+        };
     }
 
-    private void resolveCommunityChest() {
-        //TODO
+    private boolean resolveCommunityChest() {
+
+        return false;
+    }
+
+    private int nearestTile(TileType tileType) {
+        int index = board.checkBound(player.getPlayerPosition() + 1);
+        while (tileType != board.getTileType(index)) {
+            index++;
+            index = board.checkBound(index);
+        }
+        return index;
     }
 
     private void goToJail() {
-        player.setPlayerPosition(Board.JAIL_SPACE_INDEX);
+        player.setPlayerPosition(Board.JAIL_INDEX);
         player.setInJail(true);
     }
 
     private void jailTurn() {
-        player.resetDoublesCounter();
         player.rollDice();
-        if(strategy == JailStrategy.A) {
+        if (strategy == JailStrategy.A) {
             //do strategy a
         } else if (strategy == JailStrategy.B) {
             //do strategy b
