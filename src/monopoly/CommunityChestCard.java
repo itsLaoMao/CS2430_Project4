@@ -1,0 +1,20 @@
+package src.monopoly;
+
+public enum CommunityChestCard {
+    ADVANCE_TO_GO,
+    BANK_ERROR,
+    DOCTORS_FEE,
+    SALE_OF_STOCK,
+    GET_OUT_OF_JAIL_FREE,
+    GO_TO_JAIL,
+    HOLIDAY_FUND,
+    INCOME_TAX_REFUND,
+    BIRTHDAY,
+    LIFE_INSURANCE,
+    HOSPITAL_FEES,
+    SCHOOL_FEES,
+    CONSULTANCY_FEE,
+    STREET_REPAIRS,
+    BEAUTY_CONTEST,
+    INHERITANCE
+}

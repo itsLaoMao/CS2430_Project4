@@ -1,0 +1,24 @@
+package src.monopoly;
+
+/**
+ * A list of cards in the Chance Deck that strictly advance or move the player back spaces
+ * ChanceCard
+ */
+public enum ChanceCard {
+    ADVANCE_TO_BOARDWALK,
+    ADVANCE_TO_GO,
+    ADVANCE_TO_ILLINOIS_AVENUE,
+    ADVANCE_TO_ST_CHARLES_PLACE,
+    ADVANCE_TO_NEAREST_RAILROAD_ONE,
+    ADVANCE_TO_NEAREST_RAILROAD_TWO,
+    ADVANCE_TO_NEAREST_UTILITY,
+    BANK_DIVIDEND,
+    GET_OUT_OF_JAIL_FREE,
+    GO_BACK_THREE_SPACES,
+    GO_TO_JAIL,
+    GENERAL_REPAIRS,
+    SPEEDING_FINE,
+    ADVANCE_TO_READING_RAILROAD,
+    CHAIRMAN_OF_THE_BOARD,
+    BUILDING_LOAN_MATURES
+}
