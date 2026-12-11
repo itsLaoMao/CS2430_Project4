@@ -19,7 +19,7 @@ public class Driver {
         Driver driverA = new Driver(JailStrategy.A);
         Driver driverB = new Driver(JailStrategy.B);
 
-        driverA.run(10000);
+        driverA.run(10);
         driverB.run(10000);
 
         driverA.results();
@@ -166,13 +166,50 @@ public class Driver {
     }
 
     private void jailTurn() {
-        player.rollDice();
+        int jailDiceRoll = player.rollDice();
         if (strategy == JailStrategy.A) {
-            //do strategy a
+            switch (player.exitJailStrategyA()) {
+                case USED_CHANCE_CARD -> {
+                    chanceDeck.discard(ChanceCard.GET_OUT_OF_JAIL_FREE);
+                    player.setInJail(false);
+                    player.resetDoublesCounter();
+                    normalTurn();
+                }
+                case USED_COMMUNITY_CARD ->  {
+                    communityChestDeck.discard(CommunityChestCard.GET_OUT_OF_JAIL_FREE);
+                    player.setInJail(false);
+                    player.resetDoublesCounter();
+                    normalTurn();
+                }
+                case PAID_FINE -> {
+                    player.setInJail(false);
+                    player.resetDoublesCounter();
+                    normalTurn();
+                }
+            }
         } else if (strategy == JailStrategy.B) {
-            //do strategy b
+            switch (player.exitJailStrategyB()) {
+                case USED_CHANCE_CARD -> {
+                    chanceDeck.discard(ChanceCard.GET_OUT_OF_JAIL_FREE);
+                    player.setInJail(false);
+                    player.resetDoublesCounter();
+                    normalTurn();
+                }
+                case USED_COMMUNITY_CARD ->  {
+                    communityChestDeck.discard(CommunityChestCard.GET_OUT_OF_JAIL_FREE);
+                    player.setInJail(false);
+                    player.resetDoublesCounter();
+                    normalTurn();
+                }
+                case ROLLED_DOUBLES, FORCE_PAID_FINE -> {
+                    player.setInJail(false);
+                    player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + jailDiceRoll));
+                }
+                case STAYED_IN_JAIL -> {
+                    board.trackPlayerLanding(player.getPlayerPosition());
+                }
+            }
         }
-        board.trackPlayerLanding(player.getPlayerPosition());
     }
 
     private void results() {
