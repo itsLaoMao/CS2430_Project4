@@ -15,18 +15,7 @@ public class Driver {
         communityChestDeck = new Deck<>(CommunityChestCard.values());
     }
 
-    public static void main(String[] args) {
-        Driver driverA = new Driver(JailStrategy.A);
-        Driver driverB = new Driver(JailStrategy.B);
-
-        driverA.run(100);
-        driverB.run(100);
-
-        driverA.results();
-        driverB.results();
-    }
-
-    private void run(int turns) {
+    public void run(int turns) {
         for (int i = 0; i < turns; i++) {
             takeTurn();
         }
@@ -207,7 +196,7 @@ public class Driver {
         normalTurn();
     }
 
-    private void results() {
+    public void results() {
         Tile[] tiles = board.getTiles();
         int tilesLanded = 0;
 
