@@ -4,6 +4,7 @@ public class Driver {
     private final JailStrategy strategy;
     private final Board board;
     private final Player player;
+    private LandingCount landingCount = new LandingCount();
     private final Deck<ChanceCard> chanceDeck;
     private final Deck<CommunityChestCard> communityChestDeck;
 
@@ -22,7 +23,7 @@ public class Driver {
     }
 
     private void takeTurn() {
-        board.trackPlayerTurn();
+        landingCount.trackPlayerTurn();
         player.resetDoublesCounter();
         if (player.isInJail()) {
             jailTurn();
@@ -40,7 +41,7 @@ public class Driver {
                 player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + diceRoll));
                 resolveSpace();
             }
-            board.trackPlayerLanding(player.getPlayerPosition());
+            landingCount.trackPlayerLanding(player.getPlayerPosition());
         } while (player.getRolledDoubles() && !player.isInJail());
     }
 
@@ -158,45 +159,14 @@ public class Driver {
         int jailRoll = 0;
         JailOutcome outcome;
         if (strategy == JailStrategy.A) {
-            outcome = player.exitJailStrategyA();
-        } else {
-            jailRoll = player.rollDice();
-            outcome = player.exitJailStrategyB();
+            //do strategy a
+        } else if (strategy == JailStrategy.B) {
+            //do strategy b
         }
-        switch (outcome) {
-            case STAYED_IN_JAIL -> {
-                board.trackPlayerLanding(player.getPlayerPosition());
-            }
-            case ROLLED_DOUBLES, FORCE_PAID_FINE -> {
-                player.setInJail(false);
-                player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + jailRoll));
-                resolveSpace();
-                board.trackPlayerLanding(player.getPlayerPosition());
-            }
-            case USED_CHANCE_CARD -> {
-                chanceDeck.discard(ChanceCard.GET_OUT_OF_JAIL_FREE);
-                leaveJailAndTakeNormalTurn();
-            }
-            case USED_COMMUNITY_CARD -> {
-                communityChestDeck.discard(CommunityChestCard.GET_OUT_OF_JAIL_FREE);
-                leaveJailAndTakeNormalTurn();
-            }
-            case PAID_FINE -> {
-                leaveJailAndTakeNormalTurn();
-            }
-            default -> {
-                throw new IllegalStateException("Unhandled jail outcome: " + outcome);
-            }
-        }
+        landingCount.trackPlayerLanding(player.getPlayerPosition());
     }
 
-    private void leaveJailAndTakeNormalTurn() {
-        player.setInJail(false);
-        player.resetDoublesCounter();
-        normalTurn();
-    }
-
-    public void results() {
+    private void results() {
         Tile[] tiles = board.getTiles();
         int tilesLanded = 0;
 
