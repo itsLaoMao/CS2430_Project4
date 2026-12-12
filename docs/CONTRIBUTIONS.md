@@ -80,4 +80,4 @@ Each team member should add initials next to their name once reviewed.
 
 - Member A: Benjamin Shaw    Date: 
 - Member B: Alain Sourivong  Date: 12/12/2026
-- Member C: Gustavo Cabral   Date:
+- Member C: Gustavo Cabral   Date: 12/12/2026
