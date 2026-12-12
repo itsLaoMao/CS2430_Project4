@@ -1,0 +1,367 @@
+N = 1,000
+Results: Strategy A
+#    Tile                       Landings  %Landings     %Turns
+0   Go                               40      3.39%      4.00%
+1   Mediterranean Avenue             30      2.54%      3.00%
+2   Community Chest                  15      1.27%      1.50%
+3   Baltic Avenue                    24      2.03%      2.40%
+4   Income Tax                       30      2.54%      3.00%
+5   Reading Railroad                 37      3.14%      3.70%
+6   Oriental Avenue                  29      2.46%      2.90%
+7   Chance                           13      1.10%      1.30%
+8   Vermont Avenue                   28      2.37%      2.80%
+9   Connecticut Avenue               20      1.69%      2.00%
+10  Jail                             64      5.42%      6.40%
+11  St. Charles Place                31      2.63%      3.10%
+12  Electric Company                 38      3.22%      3.80%
+13  States Avenue                    40      3.39%      4.00%
+14  Virginia Avenue                  23      1.95%      2.30%
+15  Pennsylvania Railroad            36      3.05%      3.60%
+16  St. James Place                  35      2.97%      3.50%
+17  Community Chest                  26      2.20%      2.60%
+18  Tennessee Avenue                 29      2.46%      2.90%
+19  New York Avenue                  43      3.64%      4.30%
+20  Free Parking                     31      2.63%      3.10%
+21  Kentucky Avenue                  31      2.63%      3.10%
+22  Chance                           15      1.27%      1.50%
+23  Indiana Avenue                   29      2.46%      2.90%
+24  Illinois Avenue                  36      3.05%      3.60%
+25  B. & O. Railroad                 38      3.22%      3.80%
+26  Atlantic Avenue                  28      2.37%      2.80%
+27  Ventnor Avenue                   37      3.14%      3.70%
+28  Water Works                      41      3.47%      4.10%
+29  Marvin Gardens                   32      2.71%      3.20%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                   32      2.71%      3.20%
+32  North Carolina Avenue            38      3.22%      3.80%
+33  Community Chest                  23      1.95%      2.30%
+34  Pennsylvania Avenue              29      2.46%      2.90%
+35  Short Line                       23      1.95%      2.30%
+36  Chance                            7      0.59%      0.70%
+37  Park Place                       22      1.86%      2.20%
+38  Luxury Tax                       25      2.12%      2.50%
+39  Boardwalk                        32      2.71%      3.20%
+Player Turns:   1000
+Total Landings: 1180
+
+N = 10,000
+Results: Strategy A
+#    Tile                       Landings  %Landings     %Turns
+0   Go                              349      2.94%      3.49%
+1   Mediterranean Avenue            263      2.22%      2.63%
+2   Community Chest                 227      1.91%      2.27%
+3   Baltic Avenue                   262      2.21%      2.62%
+4   Income Tax                      288      2.43%      2.88%
+5   Reading Railroad                329      2.77%      3.29%
+6   Oriental Avenue                 273      2.30%      2.73%
+7   Chance                           82      0.69%      0.82%
+8   Vermont Avenue                  263      2.22%      2.63%
+9   Connecticut Avenue              281      2.37%      2.81%
+10  Jail                            793      6.68%      7.93%
+11  St. Charles Place               321      2.71%      3.21%
+12  Electric Company                299      2.52%      2.99%
+13  States Avenue                   276      2.33%      2.76%
+14  Virginia Avenue                 282      2.38%      2.82%
+15  Pennsylvania Railroad           339      2.86%      3.39%
+16  St. James Place                 317      2.67%      3.17%
+17  Community Chest                 309      2.60%      3.09%
+18  Tennessee Avenue                359      3.03%      3.59%
+19  New York Avenue                 387      3.26%      3.87%
+20  Free Parking                    354      2.98%      3.54%
+21  Kentucky Avenue                 361      3.04%      3.61%
+22  Chance                          124      1.05%      1.24%
+23  Indiana Avenue                  323      2.72%      3.23%
+24  Illinois Avenue                 344      2.90%      3.44%
+25  B. & O. Railroad                366      3.08%      3.66%
+26  Atlantic Avenue                 298      2.51%      2.98%
+27  Ventnor Avenue                  294      2.48%      2.94%
+28  Water Works                     321      2.71%      3.21%
+29  Marvin Gardens                  337      2.84%      3.37%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                  320      2.70%      3.20%
+32  North Carolina Avenue           325      2.74%      3.25%
+33  Community Chest                 287      2.42%      2.87%
+34  Pennsylvania Avenue             291      2.45%      2.91%
+35  Short Line                      284      2.39%      2.84%
+36  Chance                          108      0.91%      1.08%
+37  Park Place                      262      2.21%      2.62%
+38  Luxury Tax                      264      2.22%      2.64%
+39  Boardwalk                       304      2.56%      3.04%
+Player Turns:   10000
+Total Landings: 11866
+
+N = 100,000
+Results: Strategy A
+#    Tile                       Landings  %Landings     %Turns
+0   Go                             3687      3.11%      3.69%
+1   Mediterranean Avenue           2555      2.15%      2.56%
+2   Community Chest                2264      1.91%      2.26%
+3   Baltic Avenue                  2575      2.17%      2.58%
+4   Income Tax                     2754      2.32%      2.75%
+5   Reading Railroad               3437      2.90%      3.44%
+6   Oriental Avenue                2631      2.22%      2.63%
+7   Chance                         1028      0.87%      1.03%
+8   Vermont Avenue                 2787      2.35%      2.79%
+9   Connecticut Avenue             2831      2.39%      2.83%
+10  Jail                           7267      6.12%      7.27%
+11  St. Charles Place              3241      2.73%      3.24%
+12  Electric Company               3063      2.58%      3.06%
+13  States Avenue                  2835      2.39%      2.84%
+14  Virginia Avenue                2937      2.47%      2.94%
+15  Pennsylvania Railroad          3459      2.91%      3.46%
+16  St. James Place                3287      2.77%      3.29%
+17  Community Chest                3121      2.63%      3.12%
+18  Tennessee Avenue               3470      2.92%      3.47%
+19  New York Avenue                3700      3.12%      3.70%
+20  Free Parking                   3420      2.88%      3.42%
+21  Kentucky Avenue                3364      2.83%      3.36%
+22  Chance                         1225      1.03%      1.23%
+23  Indiana Avenue                 3294      2.78%      3.29%
+24  Illinois Avenue                3747      3.16%      3.75%
+25  B. & O. Railroad               3602      3.04%      3.60%
+26  Atlantic Avenue                3295      2.78%      3.30%
+27  Ventnor Avenue                 3164      2.67%      3.16%
+28  Water Works                    3260      2.75%      3.26%
+29  Marvin Gardens                 2999      2.53%      3.00%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                 3305      2.78%      3.31%
+32  North Carolina Avenue          3143      2.65%      3.14%
+33  Community Chest                2801      2.36%      2.80%
+34  Pennsylvania Avenue            2894      2.44%      2.89%
+35  Short Line                     2905      2.45%      2.91%
+36  Chance                          983      0.83%      0.98%
+37  Park Place                     2578      2.17%      2.58%
+38  Luxury Tax                     2611      2.20%      2.61%
+39  Boardwalk                      3153      2.66%      3.15%
+Player Turns:   100000
+Total Landings: 118672
+
+N = 1,000,000
+Results: Strategy A
+#    Tile                       Landings  %Landings     %Turns
+0   Go                            36571      3.08%      3.66%
+1   Mediterranean Avenue          25249      2.13%      2.52%
+2   Community Chest               22529      1.90%      2.25%
+3   Baltic Avenue                 25676      2.16%      2.57%
+4   Income Tax                    27541      2.32%      2.75%
+5   Reading Railroad              35240      2.97%      3.52%
+6   Oriental Avenue               27115      2.29%      2.71%
+7   Chance                        10241      0.86%      1.02%
+8   Vermont Avenue                27347      2.31%      2.73%
+9   Connecticut Avenue            27375      2.31%      2.74%
+10  Jail                          73630      6.21%      7.36%
+11  St. Charles Place             32110      2.71%      3.21%
+12  Electric Company              30681      2.59%      3.07%
+13  States Avenue                 28173      2.38%      2.82%
+14  Virginia Avenue               29242      2.47%      2.92%
+15  Pennsylvania Railroad         34663      2.92%      3.47%
+16  St. James Place               33215      2.80%      3.32%
+17  Community Chest               30954      2.61%      3.10%
+18  Tennessee Avenue              34849      2.94%      3.48%
+19  New York Avenue               36576      3.08%      3.66%
+20  Free Parking                  34234      2.89%      3.42%
+21  Kentucky Avenue               33551      2.83%      3.36%
+22  Chance                        12458      1.05%      1.25%
+23  Indiana Avenue                32335      2.73%      3.23%
+24  Illinois Avenue               37893      3.19%      3.79%
+25  B. & O. Railroad              36126      3.05%      3.61%
+26  Atlantic Avenue               32134      2.71%      3.21%
+27  Ventnor Avenue                31765      2.68%      3.18%
+28  Water Works                   33271      2.81%      3.33%
+29  Marvin Gardens                30786      2.60%      3.08%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                31837      2.68%      3.18%
+32  North Carolina Avenue         30953      2.61%      3.10%
+33  Community Chest               28194      2.38%      2.82%
+34  Pennsylvania Avenue           29813      2.51%      2.98%
+35  Short Line                    28720      2.42%      2.87%
+36  Chance                         9937      0.84%      0.99%
+37  Park Place                    25993      2.19%      2.60%
+38  Luxury Tax                    25882      2.18%      2.59%
+39  Boardwalk                     31204      2.63%      3.12%
+Player Turns:   1000000
+Total Landings: 1186063
+
+N = 1,000
+Results: Strategy B
+#    Tile                       Landings  %Landings     %Turns
+0   Go                               33      2.82%      3.30%
+1   Mediterranean Avenue             17      1.45%      1.70%
+2   Community Chest                  15      1.28%      1.50%
+3   Baltic Avenue                    26      2.22%      2.60%
+4   Income Tax                       32      2.74%      3.20%
+5   Reading Railroad                 30      2.56%      3.00%
+6   Oriental Avenue                  27      2.31%      2.70%
+7   Chance                            6      0.51%      0.60%
+8   Vermont Avenue                   24      2.05%      2.40%
+9   Connecticut Avenue               38      3.25%      3.80%
+10  Jail                            141     12.05%     14.10%
+11  St. Charles Place                30      2.56%      3.00%
+12  Electric Company                 26      2.22%      2.60%
+13  States Avenue                    22      1.88%      2.20%
+14  Virginia Avenue                  24      2.05%      2.40%
+15  Pennsylvania Railroad            33      2.82%      3.30%
+16  St. James Place                  31      2.65%      3.10%
+17  Community Chest                  35      2.99%      3.50%
+18  Tennessee Avenue                 28      2.39%      2.80%
+19  New York Avenue                  48      4.10%      4.80%
+20  Free Parking                     32      2.74%      3.20%
+21  Kentucky Avenue                  18      1.54%      1.80%
+22  Chance                           11      0.94%      1.10%
+23  Indiana Avenue                   29      2.48%      2.90%
+24  Illinois Avenue                  36      3.08%      3.60%
+25  B. & O. Railroad                 33      2.82%      3.30%
+26  Atlantic Avenue                  33      2.82%      3.30%
+27  Ventnor Avenue                   33      2.82%      3.30%
+28  Water Works                      29      2.48%      2.90%
+29  Marvin Gardens                   26      2.22%      2.60%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                   25      2.14%      2.50%
+32  North Carolina Avenue            33      2.82%      3.30%
+33  Community Chest                  27      2.31%      2.70%
+34  Pennsylvania Avenue              27      2.31%      2.70%
+35  Short Line                       22      1.88%      2.20%
+36  Chance                            8      0.68%      0.80%
+37  Park Place                       25      2.14%      2.50%
+38  Luxury Tax                       30      2.56%      3.00%
+39  Boardwalk                        27      2.31%      2.70%
+Player Turns:   1000
+Total Landings: 1170
+
+N = 10,000
+Results: Strategy B
+#    Tile                       Landings  %Landings     %Turns
+0   Go                              337      2.87%      3.37%
+1   Mediterranean Avenue            227      1.94%      2.27%
+2   Community Chest                 238      2.03%      2.38%
+3   Baltic Avenue                   222      1.89%      2.22%
+4   Income Tax                      285      2.43%      2.85%
+5   Reading Railroad                320      2.73%      3.20%
+6   Oriental Avenue                 234      2.00%      2.34%
+7   Chance                           96      0.82%      0.96%
+8   Vermont Avenue                  230      1.96%      2.30%
+9   Connecticut Avenue              283      2.41%      2.83%
+10  Jail                           1233     10.52%     12.33%
+11  St. Charles Place               317      2.70%      3.17%
+12  Electric Company                308      2.63%      3.08%
+13  States Avenue                   245      2.09%      2.45%
+14  Virginia Avenue                 305      2.60%      3.05%
+15  Pennsylvania Railroad           294      2.51%      2.94%
+16  St. James Place                 319      2.72%      3.19%
+17  Community Chest                 273      2.33%      2.73%
+18  Tennessee Avenue                321      2.74%      3.21%
+19  New York Avenue                 352      3.00%      3.52%
+20  Free Parking                    322      2.75%      3.22%
+21  Kentucky Avenue                 313      2.67%      3.13%
+22  Chance                          120      1.02%      1.20%
+23  Indiana Avenue                  285      2.43%      2.85%
+24  Illinois Avenue                 352      3.00%      3.52%
+25  B. & O. Railroad                360      3.07%      3.60%
+26  Atlantic Avenue                 304      2.59%      3.04%
+27  Ventnor Avenue                  274      2.34%      2.74%
+28  Water Works                     332      2.83%      3.32%
+29  Marvin Gardens                  312      2.66%      3.12%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                  299      2.55%      2.99%
+32  North Carolina Avenue           284      2.42%      2.84%
+33  Community Chest                 253      2.16%      2.53%
+34  Pennsylvania Avenue             316      2.69%      3.16%
+35  Short Line                      265      2.26%      2.65%
+36  Chance                           91      0.78%      0.91%
+37  Park Place                      260      2.22%      2.60%
+38  Luxury Tax                      244      2.08%      2.44%
+39  Boardwalk                       301      2.57%      3.01%
+Player Turns:   10000
+Total Landings: 11726
+
+N = 100,000
+Results: Strategy B
+#    Tile                       Landings  %Landings     %Turns
+0   Go                             3477      2.98%      3.48%
+1   Mediterranean Avenue           2412      2.06%      2.41%
+2   Community Chest                2118      1.81%      2.12%
+3   Baltic Avenue                  2358      2.02%      2.36%
+4   Income Tax                     2482      2.12%      2.48%
+5   Reading Railroad               3347      2.86%      3.35%
+6   Oriental Avenue                2510      2.15%      2.51%
+7   Chance                          970      0.83%      0.97%
+8   Vermont Avenue                 2578      2.21%      2.58%
+9   Connecticut Avenue             2467      2.11%      2.47%
+10  Jail                          12373     10.59%     12.37%
+11  St. Charles Place              3107      2.66%      3.11%
+12  Electric Company               2987      2.56%      2.99%
+13  States Avenue                  2625      2.25%      2.63%
+14  Virginia Avenue                2949      2.52%      2.95%
+15  Pennsylvania Railroad          3039      2.60%      3.04%
+16  St. James Place                3135      2.68%      3.14%
+17  Community Chest                2868      2.45%      2.87%
+18  Tennessee Avenue               3300      2.82%      3.30%
+19  New York Avenue                3434      2.94%      3.43%
+20  Free Parking                   3241      2.77%      3.24%
+21  Kentucky Avenue                3087      2.64%      3.09%
+22  Chance                         1213      1.04%      1.21%
+23  Indiana Avenue                 3020      2.58%      3.02%
+24  Illinois Avenue                3564      3.05%      3.56%
+25  B. & O. Railroad               3451      2.95%      3.45%
+26  Atlantic Avenue                3054      2.61%      3.05%
+27  Ventnor Avenue                 3009      2.57%      3.01%
+28  Water Works                    3150      2.70%      3.15%
+29  Marvin Gardens                 2888      2.47%      2.89%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                 2922      2.50%      2.92%
+32  North Carolina Avenue          2960      2.53%      2.96%
+33  Community Chest                2624      2.25%      2.62%
+34  Pennsylvania Avenue            2799      2.40%      2.80%
+35  Short Line                     2740      2.34%      2.74%
+36  Chance                          929      0.79%      0.93%
+37  Park Place                     2435      2.08%      2.44%
+38  Luxury Tax                     2402      2.06%      2.40%
+39  Boardwalk                      2838      2.43%      2.84%
+Player Turns:   100000
+Total Landings: 116862
+
+N = 1,000,000
+Results: Strategy B
+#    Tile                       Landings  %Landings     %Turns
+0   Go                            34651      2.96%      3.47%
+1   Mediterranean Avenue          23621      2.02%      2.36%
+2   Community Chest               21019      1.80%      2.10%
+3   Baltic Avenue                 24165      2.06%      2.42%
+4   Income Tax                    26052      2.23%      2.61%
+5   Reading Railroad              33239      2.84%      3.32%
+6   Oriental Avenue               24998      2.14%      2.50%
+7   Chance                         9631      0.82%      0.96%
+8   Vermont Avenue                26151      2.23%      2.62%
+9   Connecticut Avenue            25603      2.19%      2.56%
+10  Jail                         122445     10.46%     12.24%
+11  St. Charles Place             30412      2.60%      3.04%
+12  Electric Company              30616      2.62%      3.06%
+13  States Avenue                 25924      2.21%      2.59%
+14  Virginia Avenue               28442      2.43%      2.84%
+15  Pennsylvania Railroad         31554      2.70%      3.16%
+16  St. James Place               31767      2.71%      3.18%
+17  Community Chest               27908      2.38%      2.79%
+18  Tennessee Avenue              33164      2.83%      3.32%
+19  New York Avenue               33689      2.88%      3.37%
+20  Free Parking                  33029      2.82%      3.30%
+21  Kentucky Avenue               31284      2.67%      3.13%
+22  Chance                        12039      1.03%      1.20%
+23  Indiana Avenue                30497      2.61%      3.05%
+24  Illinois Avenue               35571      3.04%      3.56%
+25  B. & O. Railroad              34360      2.94%      3.44%
+26  Atlantic Avenue               29829      2.55%      2.98%
+27  Ventnor Avenue                30050      2.57%      3.01%
+28  Water Works                   31279      2.67%      3.13%
+29  Marvin Gardens                29025      2.48%      2.90%
+30  Go To Jail                        0      0.00%      0.00%
+31  Pacific Avenue                29738      2.54%      2.97%
+32  North Carolina Avenue         29674      2.54%      2.97%
+33  Community Chest               26295      2.25%      2.63%
+34  Pennsylvania Avenue           27725      2.37%      2.77%
+35  Short Line                    27158      2.32%      2.72%
+36  Chance                         9525      0.81%      0.95%
+37  Park Place                    24498      2.09%      2.45%
+38  Luxury Tax                    24171      2.07%      2.42%
+39  Boardwalk                     29698      2.54%      2.97%
+Player Turns:   1000000
+Total Landings: 1170496

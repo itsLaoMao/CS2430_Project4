@@ -78,13 +78,19 @@ In this project the main focus is strictly on board movement, dice rolls, Chance
 
 ```
 CS2430-Project4/
-├── src/
+├── src/monopoly
 │   ├── Main.java             # Entry point  
 │   ├── Board.java            # 40-space board
 │   ├── Player.java           # Dice management, movement rules, and jail-exit strategies
 │   ├── Tile.java        
 │   ├── TileType.java
-│   ├── Driver.java              
+│   ├── Driver.java
+│   ├── Deck.java
+│   ├── ChanceCard.java
+│   ├── CommunityChestCard.java          
+│   ├── JailOutcome.java
+│   ├── JailStrategy.java
+│   ├── LandingCount.java                             
 
 ├── results/                  # Generated output (created at runtime, gitignored)
 │   ├── 
@@ -93,6 +99,7 @@ CS2430-Project4/
 │   ├── CONTRIBUTIONS.md
 │   └── DesignNotes.md
 │   └── PseudoCode.md
+│   ├── Results.txt
 │   └── UML_diagram
 │   └── test case talk.png
 │   └── Project_Plan.md
