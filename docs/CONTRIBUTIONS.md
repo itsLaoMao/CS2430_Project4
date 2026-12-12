@@ -32,8 +32,18 @@
 
 ### Gustavo Cabral <GitHub >
 **Primary responsibilities**
-- [in the progress] <Implementing Driver> — Evidence:
-- [in the progress] <Implementing JUnit> — Evidence:
+- [Done] Implementing Turn Taking — Evidence:
+- [Done] Implementing Jail Turn — Evidence:
+- [Done] Implementing Chance and Community card resolution — Evidence:
+- [Done] Implementing Main — Evidence:
+- [Done] Implementing Write Results to CSV — Evidence:
+- [Done] Refactor Board to remove deck as its own class — Evidence:
+- [Done] Implementing Shuffle and initialize deck methods — Evidence: Commit 89ad93f
+- [Done] Implementing Tile and Tile Type — Evidence:
+- [Done] Refactor Player to return values usable in driver — Evidence:
+- [Done] Pseudo Code Design Doc — Evidence:
+- [Done] Pseudo Code Design Doc — Evidence:
+
 
 **Completed work**
 - <in the process for contribution> — Evidence: 
@@ -60,7 +70,9 @@
 ## Cross-Checks (optional but recommended)
 - **Test ownership:** 
 - **Results/demo run output:** 
+- Gustavo Cabral
 - **Final integration:** 
+- Gustavo Cabral
 
 ---
 
