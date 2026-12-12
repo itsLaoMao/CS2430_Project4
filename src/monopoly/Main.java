@@ -1,32 +1,33 @@
 package src.monopoly;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
+
+        String fileName = "results.csv";
+        Files.deleteIfExists(Path.of(fileName)); // start new file on every run to avoid old data
+
+        simulate();
+    }
+
+    public static void simulate() throws IOException {
         Driver driverA = new Driver(JailStrategy.A);
         Driver driverB = new Driver(JailStrategy.B);
 
-        driverA.run(1000);
-        driverA.results();
+        for (int i = 0; i < 10; i++) {
+            for (int j = 1000; j <= 1_000_000; j *= 10) {
+                driverA.run(j);
+                driverA.results();
+                driverA.saveCsv("results.csv");
 
-        driverA.run(10_000);
-        driverA.results();
-
-        driverA.run(100_000);
-        driverA.results();
-
-        driverA.run(1_000_000);
-        driverA.results();
-
-        driverB.run(1000);
-        driverB.results();
-
-        driverB.run(10_000);
-        driverB.results();
-
-        driverB.run(100_000);
-        driverB.results();
-
-        driverB.run(1_000_000);
-        driverB.results();
+                driverB.run(j);
+                driverB.results();
+                driverB.saveCsv("results.csv");
+            }
+        }
     }
+
 }

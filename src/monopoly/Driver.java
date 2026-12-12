@@ -1,5 +1,10 @@
 package src.monopoly;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
 public class Driver {
     private final JailStrategy strategy;
     private final Board board;
@@ -200,8 +205,8 @@ public class Driver {
 
     public void results() {
         System.out.println("Results: Strategy " + strategy);
-        System.out.printf("%-3s %-24s %10s %10s %10s%n",
-                "#", "Tile", "Landings", "% Landings", "% Turns");
+        System.out.printf("%-4s %-24s %10s %10s %10s%n",
+                "#", "Tile", "Landings", "%Landings", "%Turns");
 
         for (int i = 0; i < Board.BOARD_SIZE; i++) {
             System.out.printf("%-3d %-24s %10d %9.2f%% %9.2f%%%n",
@@ -215,6 +220,27 @@ public class Driver {
         System.out.println("Player Turns:   " + landingCount.getTotalMovesMade());
         System.out.println("Total Landings: " + landingCount.getTotalLanding());
         System.out.println();
+    }
+
+    public void saveCsv(String fileName) throws IOException {
+        File file = new File(fileName);
+        boolean writeHeader = !file.exists() || file.length() == 0;
+
+        // true = append to the end of the file instead of overwriting it
+        try (PrintWriter out = new PrintWriter(new FileWriter(file, true))) {
+            if (writeHeader) {
+                out.println("Strategy, index, Tile, Count, Percent of Landings, Percent of Turns");
+            }
+            for (int i = 0; i < Board.BOARD_SIZE; i++) {
+                out.printf( "%s, %d,\"%s\",%d,%.4f,%.4f%n",
+                        strategy,
+                        i,
+                        board.getTileName(i),
+                        landingCount.getLandingCount(i),
+                        landingCount.percentageOfLandings(i),
+                        landingCount.percentageOfTurns(i));
+            }
+        }
     }
 }
 
