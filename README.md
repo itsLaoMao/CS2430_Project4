@@ -92,13 +92,11 @@ CS2430-Project4/
 │   ├── JailStrategy.java
 │   ├── LandingCount.java                             
 
-├── results/                  # Generated output (created at runtime, gitignored)
-│   ├── 
-│   └── 
 ├── docs/
 │   ├── CONTRIBUTIONS.md
 │   └── DesignNotes.md
 │   └── PseudoCode.md
+│   ├── FinalResults.xlsx
 │   ├── Results.txt
 │   └── UML_diagram
 │   └── test case talk.png
