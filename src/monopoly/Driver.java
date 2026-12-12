@@ -17,6 +17,7 @@ public class Driver {
     }
 
     public void run(int turns) {
+        landingCount.resetLandingCounts();
         for (int i = 0; i < turns; i++) {
             takeTurn();
         }

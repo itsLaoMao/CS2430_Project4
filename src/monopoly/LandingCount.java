@@ -1,5 +1,7 @@
 package src.monopoly;
 
+import java.util.Arrays;
+
 /**
  * This class records the results of one simulation, the amount turns and landings a player
  * makes. Counting the total landings, as well as how many times a player landed on
@@ -55,6 +57,12 @@ public class LandingCount {
 
     public double percentageOfLandings(int index) {
         return 100.0 * landingCounts[index] / totalLandings;
+    }
+
+    public void resetLandingCounts() {
+        Arrays.fill(landingCounts, 0);
+        totalLandings = 0;
+        totalMovesMade = 0;
     }
 
 }
