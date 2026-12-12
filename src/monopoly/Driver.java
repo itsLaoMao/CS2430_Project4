@@ -222,18 +222,20 @@ public class Driver {
         System.out.println();
     }
 
-    public void saveCsv(String fileName) throws IOException {
+    public void saveCsv(String fileName, int simulation) throws IOException {
         File file = new File(fileName);
         boolean writeHeader = !file.exists() || file.length() == 0;
 
         // true = append to the end of the file instead of overwriting it
         try (PrintWriter out = new PrintWriter(new FileWriter(file, true))) {
             if (writeHeader) {
-                out.println("Strategy, index, Tile, Count, Percent of Landings, Percent of Turns");
+                out.println("Strategy, Simulation, N, index, Tile, Count, Percent of Landings, Percent of Turns");
             }
             for (int i = 0; i < Board.BOARD_SIZE; i++) {
-                out.printf( "%s, %d,\"%s\",%d,%.4f,%.4f%n",
+                out.printf( "%s,%d,%d,%d,\"%s\",%d,%.4f,%.4f%n",
                         strategy,
+                        simulation,
+                        landingCount.getTotalMovesMade(),
                         i,
                         board.getTileName(i),
                         landingCount.getLandingCount(i),

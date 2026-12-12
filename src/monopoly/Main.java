@@ -10,24 +10,31 @@ public class Main {
         String fileName = "results.csv";
         Files.deleteIfExists(Path.of(fileName)); // start new file on every run to avoid old data
 
-        simulate();
+        simulateA();
+        simulateB();
     }
 
-    public static void simulate() throws IOException {
-        Driver driverA = new Driver(JailStrategy.A);
-        Driver driverB = new Driver(JailStrategy.B);
+    public static void simulateA() throws IOException {
 
         for (int i = 0; i < 10; i++) {
             for (int j = 1000; j <= 1_000_000; j *= 10) {
+                Driver driverA = new Driver(JailStrategy.A);
                 driverA.run(j);
                 driverA.results();
-                driverA.saveCsv("results.csv");
-
-                driverB.run(j);
-                driverB.results();
-                driverB.saveCsv("results.csv");
+                driverA.saveCsv("results.csv", i);
             }
         }
     }
 
+    public static void simulateB() throws IOException {
+
+        for (int i = 0; i < 10; i++) {
+            for (int j = 1000; j <= 1_000_000; j *= 10) {
+                Driver driverB = new Driver(JailStrategy.B);
+                driverB.run(j);
+                driverB.results();
+                driverB.saveCsv("results.csv", i);
+            }
+        }
+    }
 }
