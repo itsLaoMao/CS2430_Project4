@@ -53,7 +53,7 @@
 ---
 
 **Communication attempts (if applicable; keep professional)**
-- <2026-12-02> — meeting 1 — Evidence: <test case talk.png>
+- <2026-12-02> — meeting 1 — Evidence: test case talk.png
 
 ---
 
