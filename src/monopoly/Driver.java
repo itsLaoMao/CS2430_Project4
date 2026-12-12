@@ -159,14 +159,45 @@ public class Driver {
         int jailRoll = 0;
         JailOutcome outcome;
         if (strategy == JailStrategy.A) {
-            //do strategy a
-        } else if (strategy == JailStrategy.B) {
-            //do strategy b
+            outcome = player.exitJailStrategyA();
+        } else {
+            jailRoll = player.rollDice();
+            outcome = player.exitJailStrategyB();
         }
-        landingCount.trackPlayerLanding(player.getPlayerPosition());
+        switch (outcome) {
+            case STAYED_IN_JAIL -> {
+                landingCount.trackPlayerLanding(player.getPlayerPosition());
+            }
+            case ROLLED_DOUBLES, FORCE_PAID_FINE -> {
+                player.setInJail(false);
+                player.setPlayerPosition(board.checkBound(player.getPlayerPosition() + jailRoll));
+                resolveSpace();
+                landingCount.trackPlayerLanding(player.getPlayerPosition());
+            }
+            case USED_CHANCE_CARD -> {
+                chanceDeck.discard(ChanceCard.GET_OUT_OF_JAIL_FREE);
+                leaveJailAndTakeNormalTurn();
+            }
+            case USED_COMMUNITY_CARD -> {
+                communityChestDeck.discard(CommunityChestCard.GET_OUT_OF_JAIL_FREE);
+                leaveJailAndTakeNormalTurn();
+            }
+            case PAID_FINE -> {
+                leaveJailAndTakeNormalTurn();
+            }
+            default -> {
+                throw new IllegalStateException("Unhandled jail outcome: " + outcome);
+            }
+        }
     }
 
-    private void results() {
+    private void leaveJailAndTakeNormalTurn() {
+        player.setInJail(false);
+        player.resetDoublesCounter();
+        normalTurn();
+    }
+
+    public void results() {
         Tile[] tiles = board.getTiles();
         int tilesLanded = 0;
 
