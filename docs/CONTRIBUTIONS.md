@@ -45,10 +45,10 @@
 
 ### Alain Sourivong <GitHub itsLaoMao>
 **Primary responsibilities**
-- [done] Board Class — Evidence: 
-- [done] Github Repo Launched — Evidence:
-- [in the process] Formatting the repo
-- [in the process] working on report
+- [done] Board Class — Evidence: https://github.com/itsLaoMao/CS2430_Project4/blob/main/src/monopoly/Board.java
+- [done] Github Repo Launched — Evidence: https://github.com/itsLaoMao/CS2430_Project4
+- [done] Formatting the repo
+- [done] report
 
 ---
 
@@ -68,5 +68,5 @@
 Each team member should add initials next to their name once reviewed.
 
 - Member A: Benjamin Shaw    Date: 
-- Member B: Alain Sourivong  Date: 
+- Member B: Alain Sourivong  Date: 12/12/2026
 - Member C: Gustavo Cabral   Date:
