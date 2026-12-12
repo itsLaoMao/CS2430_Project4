@@ -1,16 +1,13 @@
 package src.monopoly;
 
-import java.util.Arrays;
-
 /**
  * This class acts as the board for the monopoly game, A standard 40 space board
  * Along with it this class will store the names/type of each square
  * Track the number of times the simulation will land on each square
  * <p>
- * Board
+ *
  */
 public class Board {
-    private int totalMovesMade;
     private final Tile[] tiles = new Tile[BOARD_SIZE];
     public static final int BOARD_SIZE = 40;
     public static final int GO_INDEX = 0;
@@ -27,7 +24,7 @@ public class Board {
 
     /**
      * Creation of the board after initialization of every space with its
-     * spaces name, type and its landingCount
+     * spaces name, type
      */
     private void initializeBoard() {
         tiles[0] = new Tile("Go", TileType.GO);
@@ -75,10 +72,6 @@ public class Board {
     public TileType getTileType(int tileIndex) {
         return tiles[tileIndex].getTileType();
     }
-
-    public Tile[] getTiles() {
-        return Arrays.copyOf(tiles, tiles.length);
-    }
     
     /**
      * safety check method to ensure that no movements go out of bounds
@@ -94,8 +87,8 @@ public class Board {
         return validIndex;
     }
 
-    public int getTotalMovesMade() {
-        return totalMovesMade;
+    public String getTileName(int index) {
+        return tiles[index].getName();
     }
 }
 

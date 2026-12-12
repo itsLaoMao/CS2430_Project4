@@ -17,6 +17,7 @@ public class Driver {
     }
 
     public void run(int turns) {
+        landingCount.resetLandingCounts();
         for (int i = 0; i < turns; i++) {
             takeTurn();
         }
@@ -198,16 +199,21 @@ public class Driver {
     }
 
     public void results() {
-        Tile[] tiles = board.getTiles();
-        int tilesLanded = 0;
-
         System.out.println("Results: Strategy " + strategy);
-        for (Tile tile : tiles) {
-            System.out.println(tile);
-            tilesLanded += tile.getLandingCount();
+        System.out.printf("%-3s %-24s %10s %10s %10s%n",
+                "#", "Tile", "Landings", "% Landings", "% Turns");
+
+        for (int i = 0; i < Board.BOARD_SIZE; i++) {
+            System.out.printf("%-3d %-24s %10d %9.2f%% %9.2f%%%n",
+                    i,
+                    board.getTileName(i),
+                    landingCount.getLandingCount(i),
+                    landingCount.percentageOfLandings(i),
+                    landingCount.percentageOfTurns(i));
         }
-        System.out.println("Player Turns: " + board.getTotalMovesMade());
-        System.out.println("Total Landings: " + tilesLanded);
+
+        System.out.println("Player Turns:   " + landingCount.getTotalMovesMade());
+        System.out.println("Total Landings: " + landingCount.getTotalLanding());
         System.out.println();
     }
 }
